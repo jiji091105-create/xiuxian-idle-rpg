@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>網頁放置修仙 RPG｜V0.1.4 簡化戰鬥介面測試</title>
+<title>網頁放置修仙 RPG｜V0.1.5 水墨戰鬥舞台</title>
 <style>
 :root{--bg:#0c1314;--panel:#142120;--panel2:#192b28;--line:#2d4740;--text:#e6eee8;--muted:#9eb4aa;--jade:#82c8a7;--gold:#e5c47b;--red:#df8e83;--blue:#88b7d4;--shadow:0 12px 32px rgba(0,0,0,.28)}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#20352d 0%,transparent 36%),linear-gradient(150deg,#0b1213,#101b1a 58%,#111816);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;min-height:100vh}
@@ -22,12 +22,102 @@ main{max-width:1440px;margin:auto;padding:8px 24px 30px}.toolbar{display:flex;ga
 
 @media(max-width:960px){.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.rightcol .panel:last-child{grid-column:1/-1}}
 @media(max-width:620px){header{padding:17px 14px 10px}main{padding:7px 12px 24px}.rightcol{grid-template-columns:1fr}.rightcol .panel:last-child{grid-column:auto}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:100px}.hero{grid-template-columns:1fr 1fr}.status{width:100%;margin-left:0}.two{grid-template-columns:1fr}.brand h1{font-size:17px}}
+
+/* ===== V0.1.5 水墨戰鬥舞台 ===== */
+.battle-panel{position:relative;overflow:hidden}
+.stage{position:relative;width:100%;height:360px;border-radius:14px;overflow:hidden;border:1px solid #3b5b4b;background:#0d1a17;margin-bottom:12px;isolation:isolate}
+.stage-bg{position:absolute;inset:0;background-image:
+  radial-gradient(ellipse at 18% 82%,rgba(72,120,100,.35),transparent 55%),
+  radial-gradient(ellipse at 78% 78%,rgba(56,96,82,.30),transparent 52%),
+  linear-gradient(180deg,#bfd4c6 0%,#d9e6da 18%,#9fbfae 40%,#6f9484 62%,#3c5b4f 82%,#243b33 100%);
+  background-size:cover;background-position:center;z-index:0}
+.stage-bg::before{content:"";position:absolute;inset:0;background-image:
+  radial-gradient(circle at 12% 58%,rgba(58,96,78,.55) 0 6%,transparent 6.5%),
+  radial-gradient(circle at 22% 50%,rgba(58,96,78,.45) 0 8%,transparent 8.5%),
+  radial-gradient(circle at 32% 60%,rgba(58,96,78,.5) 0 5%,transparent 5.5%),
+  radial-gradient(circle at 70% 52%,rgba(58,96,78,.42) 0 7%,transparent 7.5%),
+  radial-gradient(circle at 82% 58%,rgba(58,96,78,.5) 0 9%,transparent 9.5%),
+  radial-gradient(circle at 90% 48%,rgba(58,96,78,.38) 0 5%,transparent 5.5%);
+  filter:blur(1px);opacity:.8;z-index:0}
+.stage-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(16,30,26,.72));z-index:0}
+.stage-bamboo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55}
+.stage-bamboo i{position:absolute;bottom:0;width:6px;height:100%;background:linear-gradient(180deg,rgba(40,78,60,.05),rgba(30,62,48,.75));border-radius:3px;transform-origin:bottom center}
+.stage-bamboo i::before,.stage-bamboo i::after{content:"";position:absolute;left:50%;width:34px;height:8px;background:linear-gradient(90deg,rgba(44,86,64,.7),rgba(30,62,48,.1));border-radius:50%;transform:translateX(-50%)}
+.stage-bamboo i::before{top:18%}.stage-bamboo i::after{top:46%;width:28px}
+.stage-bamboo i:nth-child(1){left:6%;height:86%;transform:rotate(2deg)}
+.stage-bamboo i:nth-child(2){left:12%;height:72%;transform:rotate(-2deg);opacity:.7}
+.stage-bamboo i:nth-child(3){left:86%;height:80%;transform:rotate(-2deg)}
+.stage-bamboo i:nth-child(4){left:92%;height:68%;transform:rotate(2deg);opacity:.7}
+.stage-bamboo i:nth-child(5){left:72%;height:58%;transform:rotate(-1deg);opacity:.45}
+
+.stage-ground{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:1;background:linear-gradient(180deg,transparent,rgba(22,42,34,.35) 40%,rgba(16,30,26,.85));pointer-events:none}
+
+.hero-wrap{position:absolute;left:8%;bottom:12%;width:120px;height:190px;z-index:4;transform-origin:bottom center;animation:heroBreath 3.2s ease-in-out infinite}
+.hero-body{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+.hero-figure{position:relative;width:76px;height:150px}
+.hero-head{position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e9d2,#d8c7a2 70%,#b99f76);box-shadow:0 0 0 2px rgba(120,150,130,.25)}
+.hero-hair{position:absolute;left:50%;top:-4px;width:38px;height:20px;margin-left:-19px;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#2d3b34,#1a2520)}
+.hero-bun{position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#243029;border:2px solid #39483f}
+.hero-robe{position:absolute;left:50%;top:30px;width:64px;height:112px;margin-left:-32px;border-radius:26px 26px 18px 18px;background:linear-gradient(180deg,#e8f2ea 0%,#cfe3d6 40%,#9fc4b0 75%,#7aa892 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.25)}
+.hero-robe::before{content:"";position:absolute;left:50%;top:0;width:10px;height:100%;margin-left:-5px;background:linear-gradient(180deg,#7fb89c,#4e8570);opacity:.55}
+.hero-robe::after{content:"";position:absolute;left:50%;top:26px;width:26px;height:60px;margin-left:-13px;border-radius:12px;background:rgba(80,140,110,.25)}
+.hero-sleeve{position:absolute;top:44px;width:22px;height:62px;border-radius:14px;background:linear-gradient(180deg,#e8f2ea,#b9d6c5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.hero-sleeve.left{left:-8px;transform:rotate(6deg)}
+.hero-sleeve.right{right:-8px;transform:rotate(-8deg)}
+.hero-sash{position:absolute;left:50%;top:78px;width:58px;height:10px;margin-left:-29px;border-radius:6px;background:linear-gradient(90deg,#d9b76a,#8a6a33);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.hero-boots{position:absolute;left:50%;bottom:0;width:44px;height:14px;margin-left:-22px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#3a4b42,#1c2823)}
+
+.flying-sword{position:absolute;right:-42px;top:38px;width:92px;height:12px;z-index:6;transform-origin:left center;animation:swordFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(120,220,190,.85))}
+.flying-sword .blade{position:absolute;left:0;top:50%;width:70px;height:5px;margin-top:-2.5px;border-radius:3px;background:linear-gradient(90deg,#d9fff2,#7fe0c2 45%,#3d9d84);box-shadow:0 0 12px rgba(120,230,200,.9)}
+.flying-sword .blade::after{content:"";position:absolute;right:-10px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,240,.95),rgba(90,200,170,.3) 60%,transparent 70%)}
+.flying-sword .hilt{position:absolute;left:-10px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:3px;background:linear-gradient(180deg,#e5c47b,#7e6637)}
+.flying-sword .guard{position:absolute;left:2px;top:50%;width:4px;height:16px;margin-top:-8px;border-radius:2px;background:#b98f4a}
+
+.hero-aura{position:absolute;left:50%;bottom:-6px;width:130px;height:26px;margin-left:-65px;border-radius:50%;background:radial-gradient(ellipse,rgba(130,220,190,.35),transparent 70%);filter:blur(2px);z-index:2;animation:auraPulse 3.2s ease-in-out infinite}
+@keyframes heroBreath{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.035) translateY(-3px)}}
+@keyframes swordFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes auraPulse{0%,100%{opacity:.6;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.08)}}
+
+.hero-wrap.attack .hero-figure{animation:heroLunge .38s ease-out}
+.hero-wrap.attack .flying-sword{animation:swordStrike .38s ease-out}
+@keyframes heroLunge{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(34px) rotate(-6deg)}60%{transform:translateX(52px) rotate(-10deg)}100%{transform:translateX(0) rotate(0)}}
+@keyframes swordStrike{0%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(30px,-14px) rotate(18deg) scale(1.08)}60%{transform:translate(58px,-4px) rotate(34deg) scale(1.12)}100%{transform:translate(0,0) rotate(-4deg) scale(1)}}
+
+.monster-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
+.monster-unit{position:absolute;bottom:10%;width:96px;height:118px;transform-origin:bottom center;transition:transform .12s ease}
+.monster-unit .m-shadow{position:absolute;left:50%;bottom:-4px;width:70px;height:14px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%)}
+.monster-unit .m-body{position:absolute;left:50%;bottom:6px;width:78px;height:92px;margin-left:-39px;display:flex;align-items:center;justify-content:center;font-size:52px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:filter .12s ease}
+.monster-unit .m-name{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:10px;color:#e9f3ec;background:rgba(12,26,22,.72);border:1px solid rgba(120,170,145,.4);padding:1px 6px;border-radius:20px;white-space:nowrap}
+.monster-unit .m-hpbar{position:absolute;left:50%;bottom:-2px;width:70px;height:5px;margin-left:-35px;border-radius:4px;background:rgba(20,35,30,.85);overflow:hidden;border:1px solid rgba(120,170,145,.35)}
+.monster-unit .m-hpbar i{display:block;height:100%;background:linear-gradient(90deg,#d47b6d,#f0b08a);width:100%}
+.monster-unit .m-focus{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:9px;color:#f1cf87;border:1px solid #78613c;background:rgba(40,32,18,.85);padding:1px 6px;border-radius:20px;white-space:nowrap;box-shadow:0 0 10px rgba(229,196,123,.55)}
+.monster-unit .m-ring{position:absolute;left:50%;bottom:-14px;width:86px;height:22px;margin-left:-43px;border-radius:50%;border:2px solid rgba(229,196,123,.9);box-shadow:0 0 14px rgba(229,196,123,.75),inset 0 0 10px rgba(229,196,123,.35);animation:focusRing 1.6s ease-in-out infinite}
+@keyframes focusRing{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+.monster-unit.front{width:100px;height:124px}
+.monster-unit.back{width:82px;height:100px;opacity:.92;transform:scale(.88)}
+.monster-unit.back .m-body{font-size:42px}
+.monster-unit.hit .m-body{animation:monsterShake .26s ease-out;filter:brightness(2.6) drop-shadow(0 0 12px rgba(255,255,255,.9))}
+@keyframes monsterShake{0%{transform:translate(0,0) scale(1)}20%{transform:translate(-7px,2px) scale(1.05)}40%{transform:translate(7px,-2px) scale(.98)}60%{transform:translate(-5px,1px) scale(1.03)}80%{transform:translate(4px,0) scale(1)}100%{transform:translate(0,0) scale(1)}}
+.monster-unit.dying{animation:monsterDie .42s ease-in forwards}
+@keyframes monsterDie{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) translateY(-16px)}}
+
+.sword-qi{position:absolute;z-index:7;width:54px;height:18px;pointer-events:none;transform-origin:left center;filter:drop-shadow(0 0 8px rgba(130,230,200,.95))}
+.sword-qi::before{content:"";position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,rgba(200,255,240,.1),#8ff0d0 40%,#e6fff8 85%,#fff)}
+.sword-qi::after{content:"";position:absolute;right:-8px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,245,.95),rgba(100,220,190,.4) 55%,transparent 72%)}
+
+.dmg-float{position:absolute;z-index:9;font-weight:800;font-size:17px;color:#ffffff;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 8px rgba(120,230,200,.55);pointer-events:none;animation:dmgFloat .85s ease-out forwards;white-space:nowrap;letter-spacing:.02em}
+.dmg-float.crit{font-size:26px;color:#ffe27a;text-shadow:0 0 10px rgba(255,120,80,.9),0 2px 6px rgba(0,0,0,.9),0 0 18px rgba(255,180,90,.75)}
+@keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,0) scale(.7)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-68px) scale(.95)}}
+.stage-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;font-size:12px;color:#c4d9ca;background:rgba(12,26,22,.72);border:1px dashed #3c574b;border-radius:12px;padding:10px 16px;white-space:nowrap;pointer-events:none}
+.stage-legend{position:absolute;left:10px;top:10px;z-index:8;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.stage-legend span{font-size:9px;color:#d6e6dc;background:rgba(12,26,22,.6);border:1px solid rgba(120,170,145,.35);padding:2px 7px;border-radius:20px;white-space:nowrap}
+@media(max-width:620px){.stage{height:300px}.hero-wrap{left:5%;bottom:10%;transform:scale(.84);transform-origin:bottom left}.monster-unit{width:78px;height:100px}.monster-unit .m-body{font-size:40px}.monster-unit.front{width:82px;height:104px}.monster-unit.back{width:66px;height:84px}.monster-unit.back .m-body{font-size:32px}.dmg-float{font-size:14px}.dmg-float.crit{font-size:20px}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand"><div class="mark">☯</div><div><h1>九霄問道・核心戰鬥原型</h1><div class="subtitle">單機網頁放置修仙 RPG｜本地存檔測試版</div></div></div>
-  <div class="version">V0.1.4 COMPACT UI + HIDDEN SPAWN TIMER</div>
+  <div class="version">V0.1.5 INK BATTLE STAGE</div>
 </header>
 <main>
   <div class="toolbar">
@@ -53,7 +143,29 @@ main{max-width:1440px;margin:auto;padding:8px 24px 30px}.toolbar{display:flex;ga
       </div>
       <div class="panel battle-panel">
         <h2>遭遇中的妖物 <small>依出現先後集中攻擊｜同時最多 5 隻</small></h2>
-        <div class="slots" id="slots"></div>
+        <div class="stage" id="stage">
+          <div class="stage-bg"></div>
+          <div class="stage-bamboo"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="stage-ground"></div>
+          <div class="stage-legend"><span>青霧山谷</span><span>水墨戰鬥舞台</span></div>
+          <div class="hero-wrap" id="heroWrap">
+            <div class="hero-aura"></div>
+            <div class="hero-body">
+              <div class="hero-figure">
+                <div class="hero-bun"></div>
+                <div class="hero-head"><div class="hero-hair"></div></div>
+                <div class="hero-robe"></div>
+                <div class="hero-sleeve left"></div>
+                <div class="hero-sleeve right"></div>
+                <div class="hero-sash"></div>
+                <div class="hero-boots"></div>
+              </div>
+            </div>
+            <div class="flying-sword"><div class="hilt"></div><div class="guard"></div><div class="blade"></div></div>
+          </div>
+          <div class="monster-layer" id="monsterLayer"></div>
+          <div class="stage-empty" id="stageEmpty">山谷目前沒有妖物在場</div>
+        </div>
         <div class="hint" style="margin:0 0 10px">怪物依地圖設定自然出現；生成時間由系統內部計算，不顯示等待倒數。</div>
         <div class="focus"><div><div class="sub">目前集火目標</div><strong id="focusName">尚無目標</strong><div class="sub" id="focusHint">怪物出現後，主角自動攻擊最早出現者。</div></div><div style="text-align:right"><div class="sub">擊殺數</div><strong id="killCount">0</strong></div></div>
       </div>
@@ -115,12 +227,26 @@ main{max-width:1440px;margin:auto;padding:8px 24px 30px}.toolbar{display:flex;ga
     </section>
   </div>
   <div class="panel" style="margin-top:14px"><h2>戰鬥紀錄 <small>最新紀錄顯示於最上方</small></h2><div id="log" class="log"></div></div>
-  <div class="footer-note">V0.1.4 介面調整：背包、能力與裝備使用精簡功能入口；戰鬥數值與裝備強化只在點擊後的功能面板中顯示；境界突破固定放在主畫面左上角境界區；怪物只顯示已出現個體，不顯示空位、等待狀態或生成倒數。測試數值不等於正式平衡數值。法相、技能、夥伴、套裝、完整因果與秘境等，依階段規劃留待後續版本。進度僅儲存在目前瀏覽器與裝置。</div>
+  <div class="footer-note">V0.1.5 介面調整：中央遭遇區改為 2D 仙俠水墨戰鬥舞台；保留原有數值、境界突破、5 空位隱藏生成、衝裝與本機存檔功能。劍修定點呼吸律動，妖物最多 5 隻（前排 3、後排 2），集火目標顯示金色鎖定光環與「集火」標記；攻擊時劍修突刺揮劍並發射青色劍氣，受擊怪物閃白光震動並飄出傷害數字（暴擊為金紅色大字）。圖片可透過 JavaScript 最上方 IMAGE_CONFIG 替換。測試數值不等於正式平衡數值。法相、技能、夥伴、套裝、完整因果與秘境等，依階段規劃留待後續版本。進度僅儲存在目前瀏覽器與裝置。</div>
 </main>
 <div class="modalback" id="deathModal"><div class="modal"><h3 class="dead">主角倒下了</h3><p>原型測試處理：戰鬥暫停，先扣除當前層級升級需求的 5% 修為。按下測試復起後可繼續。正式版復活資源與優先順序仍依 GDD 待實作。</p><button class="primary" id="reviveBtn">測試復起並繼續</button></div></div>
 <script>
 (()=>{
 'use strict';
+
+/* ============================================================
+   IMAGE_CONFIG：圖片預留接口
+   未來若要替換成自己生成的去背圖片，只需修改此區路徑即可。
+   留空字串代表使用目前的 CSS 水墨造型。
+   ============================================================ */
+const IMAGE_CONFIG = {
+  heroImg: '',        // 劍修去背圖路徑，例如 'assets/hero.png'
+  backgroundImg: '',  // 背景水墨仙山竹林圖路徑，例如 'assets/bg.png'
+  wolf: '',           // 青木狼圖片路徑，例如 'assets/wolf.png'
+  ape: '',            // 山魈圖片路徑，例如 'assets/ape.png'
+  rock: ''            // 岩甲妖圖片路徑，例如 'assets/rock.png'
+};
+
 const SAVE_KEY='jiuxiao_v01_proto_save';
 const $=id=>document.getElementById(id);
 const rand=(a,b)=>a+Math.random()*(b-a);
@@ -159,7 +285,7 @@ function damageReduction(def){return Math.min(.8,.8*(1-Math.exp(-.07*Math.pow(Ma
 function chooseMonster(){let r=Math.random()*100;for(const m of monsterDefs){r-=m.weight;if(r<=0)return m}return monsterDefs[0]}
 function liveCount(){return s.slots.filter(x=>x.monster).length}
 function earliest(){return s.slots.filter(x=>x.monster).map(x=>x.monster).sort((a,b)=>a.seq-b.seq)[0]||null}
-function spawnInSlot(slot,index){const d=chooseMonster();const monster={...d,hpNow:d.hp,maxHp:d.hp,seq:++s.spawnSeq,attackTimer:rand(2.5,4.0),slot:index};slot.monster=monster;slot.countdown=0;log(`${d.name} 出現在第 ${index+1} 個空位。`)}
+function spawnInSlot(slot,index){const d=chooseMonster();const monster={...d,hpNow:d.hp,maxHp:d.hp,seq:++s.spawnSeq,attackTimer:rand(2.5,4.0),slot:index};slot.monster=monster;slot.countdown=0;log(`${d.name} 出現在第 ${index+1} 個空位。`);renderStage(true)}
 function drops(m){
  const [lo,hi]=m.stone;s.stones+=int(lo,hi);
  if(Math.random()<.14){s.normalScrolls++;log('獲得一般強化卷 ×1。','good')}
@@ -168,8 +294,174 @@ function drops(m){
  if(m.id==='rock'&&Math.random()<.025){s.foundationMat++;log('獲得築基靈材 ×1。','good')}
  if(Math.random()<Number(s.daoRate)){const n=int(1,5);s.dao+=n;log(`極稀有掉落：道錢 ×${n}！`,'good')}
 }
-function killMonster(slot,m){s.kills++;s.exp+=m.exp;drops(m);log(`擊敗 ${m.name}，獲得修為 ${m.exp}。`,'good');slot.monster=null;slot.countdown=rand(3,4)/(s.encounterPct/100)}
-function attack(){const m=earliest();if(!m)return;const slot=s.slots[m.slot];if(!slot||slot.monster!==m)return;const st=playerStats();let dmg=st.baseAttack*st.over*(1+st.weaponFinal);const crit=Math.random()<st.critChance;if(crit)dmg*=st.critMult;const mitigated=dmg*(1-damageReduction(m.def));const dealt=Math.max(1,Math.floor(mitigated));m.hpNow-=dealt;s.totalDamage+=dealt;if(crit&&Math.random()<.35)log(`劍氣暴擊！對 ${m.name} 造成 ${dealt} 點傷害。`,'good');if(m.hpNow<=0)killMonster(slot,m)}
+function killMonster(slot,m){s.kills++;s.exp+=m.exp;drops(m);log(`擊敗 ${m.name}，獲得修為 ${m.exp}。`,'good');playMonsterDeath(m);slot.monster=null;slot.countdown=rand(3,4)/(s.encounterPct/100)}
+
+/* ===== V0.1.5 戰鬥舞台動畫 ===== */
+let stageEls=new Map(); // monster seq -> DOM element
+let stageTargetSeq=null;
+function stagePositions(){
+ // 前排 3 隻（bottom 較低、較大），後排 2 隻（bottom 較高、較小）
+ return [
+  {left:'46%',bottom:'8%',cls:'front'},
+  {left:'62%',bottom:'6%',cls:'front'},
+  {left:'78%',bottom:'9%',cls:'front'},
+  {left:'54%',bottom:'26%',cls:'back'},
+  {left:'70%',bottom:'27%',cls:'back'}
+ ];
+}
+function buildMonsterEl(m,pos){
+ const el=document.createElement('div');
+ el.className='monster-unit '+pos.cls;
+ el.dataset.seq=String(m.seq);
+ el.dataset.mid=m.id;
+ el.style.left=pos.left;
+ el.style.bottom=pos.bottom;
+ const imgPath=IMAGE_CONFIG[m.id]||'';
+ const bodyHtml=imgPath?`<img src="${imgPath}" alt="${m.name}" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">`:`${m.icon}`;
+ el.innerHTML=`<div class="m-shadow"></div><div class="m-name">${m.name}</div><div class="m-body">${bodyHtml}</div><div class="m-hpbar"><i style="width:${clamp(m.hpNow/m.maxHp*100,0,100)}%"></i></div>`;
+ return el;
+}
+function renderStage(force){
+ const layer=$('monsterLayer');
+ const empty=$('stageEmpty');
+ const active=s.slots.filter(slot=>slot.monster).map(slot=>slot.monster).sort((a,b)=>a.seq-b.seq);
+ const target=earliest();
+ stageTargetSeq=target?target.seq:null;
+ if(active.length===0){
+   empty.style.display='block';
+ }else{
+   empty.style.display='none';
+ }
+ // 移除已不存在的怪物 DOM
+ const activeSeq=new Set(active.map(m=>String(m.seq)));
+ for(const [seq,el] of stageEls.entries()){
+   if(!activeSeq.has(seq)){el.remove();stageEls.delete(seq);}
+ }
+ // 新增或更新
+ const positions=stagePositions();
+ active.forEach((m,idx)=>{
+   const pos=positions[idx]||positions[positions.length-1];
+   let el=stageEls.get(String(m.seq));
+   if(!el){
+     el=buildMonsterEl(m,pos);
+     layer.appendChild(el);
+     stageEls.set(String(m.seq),el);
+   }else{
+     // 更新位置（依出現順序重排）
+     el.style.left=pos.left;
+     el.style.bottom=pos.bottom;
+     el.classList.toggle('front',pos.cls==='front');
+     el.classList.toggle('back',pos.cls==='back');
+     // 更新血條
+     const bar=el.querySelector('.m-hpbar i');
+     if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;
+   }
+   // 集火標記
+   const isFocus=target&&target.seq===m.seq;
+   let ring=el.querySelector('.m-ring');
+   let flag=el.querySelector('.m-focus');
+   if(isFocus){
+     if(!ring){ring=document.createElement('div');ring.className='m-ring';el.appendChild(ring);}
+     if(!flag){flag=document.createElement('div');flag.className='m-focus';flag.textContent='集火';el.appendChild(flag);}
+   }else{
+     if(ring)ring.remove();
+     if(flag)flag.remove();
+   }
+ });
+}
+
+function playHeroAttack(){
+ const hero=$('heroWrap');
+ if(!hero)return;
+ hero.classList.remove('attack');
+ // 強制重排以重啟動畫
+ void hero.offsetWidth;
+ hero.classList.add('attack');
+ setTimeout(()=>hero.classList.remove('attack'),420);
+}
+
+function getMonsterStageCenter(seq){
+ const el=stageEls.get(String(seq));
+ const stage=$('stage');
+ if(!el||!stage)return null;
+ const sr=stage.getBoundingClientRect();
+ const er=el.getBoundingClientRect();
+ // 目標點：怪物身體中央
+ return {
+   x:er.left-sr.left+er.width/2,
+   y:er.top-sr.top+er.height*0.45
+ };
+}
+
+function spawnSwordQi(targetSeq,crit){
+ const stage=$('stage');
+ const hero=$('heroWrap');
+ if(!stage||!hero)return;
+ const sr=stage.getBoundingClientRect();
+ const hr=hero.getBoundingClientRect();
+ const startX=hr.left-sr.left+hr.width*0.62;
+ const startY=hr.top-sr.top+hr.height*0.35;
+ const targetPos=getMonsterStageCenter(targetSeq);
+ if(!targetPos)return;
+ const qi=document.createElement('div');
+ qi.className='sword-qi';
+ qi.style.left=startX+'px';
+ qi.style.top=startY+'px';
+ stage.appendChild(qi);
+ const dx=targetPos.x-startX;
+ const dy=targetPos.y-startY;
+ const dist=Math.sqrt(dx*dx+dy*dy);
+ const angle=Math.atan2(dy,dx)*180/Math.PI;
+ const dur=Math.max(180,Math.min(420,dist*1.1));
+ qi.animate([
+  {transform:`translate(0,0) rotate(${angle}deg) scale(1)`,opacity:1},
+  {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(1.15)`,opacity:1}
+ ],{duration:dur,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>{
+   qi.remove();
+   if(crit){/* 暴擊可再加光暈，目前由傷害字處理 */}
+ };
+}
+
+function playMonsterHit(seq,crit,dealt){
+ const el=stageEls.get(String(seq));
+ if(!el)return;
+ el.classList.remove('hit');
+ void el.offsetWidth;
+ el.classList.add('hit');
+ setTimeout(()=>el.classList.remove('hit'),280);
+ // 傷害數字
+ const stage=$('stage');
+ const pos=getMonsterStageCenter(seq);
+ if(stage&&pos){
+   const d=document.createElement('div');
+   d.className='dmg-float'+(crit?' crit':'');
+   d.textContent=(crit?'暴擊 ':'')+dealt;
+   d.style.left=pos.x+'px';
+   d.style.top=(pos.y-10)+'px';
+   stage.appendChild(d);
+   setTimeout(()=>d.remove(),900);
+ }
+}
+
+function playMonsterDeath(m){
+ const el=stageEls.get(String(m.seq));
+ if(!el)return;
+ el.classList.add('dying');
+ setTimeout(()=>{el.remove();stageEls.delete(String(m.seq));},420);
+}
+
+/* ===== 原有攻擊流程，加入舞台演出 ===== */
+function attack(){const m=earliest();if(!m)return;const slot=s.slots[m.slot];if(!slot||slot.monster!==m)return;const st=playerStats();let dmg=st.baseAttack*st.over*(1+st.weaponFinal);const crit=Math.random()<st.critChance;if(crit)dmg*=st.critMult;const mitigated=dmg*(1-damageReduction(m.def));const dealt=Math.max(1,Math.floor(mitigated));
+ // 舞台演出
+ playHeroAttack();
+ spawnSwordQi(m.seq,crit);
+ playMonsterHit(m.seq,crit,dealt);
+ m.hpNow-=dealt;s.totalDamage+=dealt;if(crit&&Math.random()<.35)log(`劍氣暴擊！對 ${m.name} 造成 ${dealt} 點傷害。`,'good');if(m.hpNow<=0)killMonster(slot,m);else{
+   // 立即更新血條
+   const el=stageEls.get(String(m.seq));
+   if(el){const bar=el.querySelector('.m-hpbar i');if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;}
+ }
+}
 function monsterAttack(m){const st=playerStats();const raw=m.atk;const dealt=Math.max(1,Math.floor(raw*(1-st.dr)));s.hp=Math.max(0,s.hp-dealt);if(s.hp<=0&&!s.dead){s.dead=true;s.running=false;const loss=Math.floor(needExp()*.05);s.exp=Math.max(0,s.exp-loss);log(`主角倒下，損失修為 ${loss}（本層需求的 5%）。`,'bad');$('deathModal').style.display='flex';$('toggleBtn').textContent='▶ 開始掛機'}}
 function tick(dt){if(!s.running||s.dead)return;
  // Each empty spawn slot counts down independently. At 100% encounter speed: 3–4 sec.
@@ -197,7 +489,8 @@ function enhance(protectedMode){
 }
 function breakthrough(){const need=needExp();if(s.exp<need)return;
  if(s.layer<10){const cost=smallBreakCost();if(s.stones<cost){log(`靈石不足，小境界突破需要 ${cost}。`,'bad');return}s.stones-=cost;s.exp-=need;s.layer++;log(`小境界突破成功：${realmName()}・第 ${s.layer} 層。`,'good')}
- else{const cost=majorBreakCost();if(s.stones<cost||s.foundationMat<1){log(`大境界突破需要靈石 ${cost} 與築基靈材 ×1。`,'bad');return}s.stones-=cost;s.foundationMat--;s.exp-=need;s.realmStage=Math.min(2,s.realmStage+1);s.layer=1;log(`大境界突破成功！進入${realmName()}・第 1 層。`,'good')}
+ else{const cost=majorBreakCost();if(s.stones<cost||s.foundationMat<1){log(`大境界突破需要靈石 ${cost} 與築基靈材 ×1。`,'bad');return}s.stones-=cost;s.foundationMat--
+s.foundationMat--;s.exp-=need;s.realmStage=Math.min(2,s.realmStage+1);s.layer=1;log(`大境界突破成功！進入${realmName()}・第 1 層。`,'good')}
  s.maxHp=playerStats().maxHp;s.hp=Math.min(s.maxHp,s.hp+50);save();render();
 }
 function renderSlots(){
@@ -226,7 +519,7 @@ function render(){const st=playerStats(),need=needExp();s.maxHp=st.maxHp;s.hp=cl
  const can=s.weaponOwned&&s.weaponLevel<12&&s.stones>=20+s.weaponLevel*18;$('normalEnhance').disabled=!can||s.normalScrolls<=0;$('safeEnhance').disabled=!can||s.safeScrolls<=0;
  const major=s.layer>=10;const cost=major?majorBreakCost():smallBreakCost();$('breakDesc').textContent=major?'大境界突破：需要築基靈材與靈石。':'小境界突破：消耗修為與靈石。';$('breakNeed').textContent=major?`修為 ${Math.floor(s.exp)}／${need}｜靈石 ${cost}｜築基靈材 ${s.foundationMat}/1`:`修為 ${Math.floor(s.exp)}／${need}｜靈石需求 ${cost}`;$('breakBtn').disabled=s.exp<need||s.stones<cost||(major&&s.foundationMat<1);
  $('stones').textContent=s.stones;$('dao').textContent=s.dao;$('normalScrolls').textContent=s.normalScrolls;$('safeScrolls').textContent=s.safeScrolls;$('foundationMat').textContent=s.foundationMat;$('weaponOwned').textContent=s.weaponOwned?'持有':'未持有';$('daoRate').value=String(s.daoRate);
- $('toggleBtn').textContent=s.running?'Ⅱ 暫停掛機':'▶ 開始掛機';$('log').innerHTML=s.logs.map(x=>`<div class="logline ${x.kind}"><span class="time">${x.t}</span>${x.msg}</div>`).join('');renderSlots();
+ $('toggleBtn').textContent=s.running?'Ⅱ 暫停掛機':'▶ 開始掛機';$('log').innerHTML=s.logs.map(x=>`<div class="logline ${x.kind}"><span class="time">${x.t}</span>${x.msg}</div>`).join('');renderSlots();renderStage();
 }
 $('toggleBtn').addEventListener('click',()=>{if(s.dead)return;s.running=!s.running;if(s.running){s.slots.forEach(slot=>{if(!slot.monster&&(!Number.isFinite(slot.countdown)||slot.countdown<=0))slot.countdown=rand(3,4)/(s.encounterPct/100)});log('開始在青霧山谷掛機。','good')}else log('已暫停掛機。');save();render()});
 $('saveBtn').addEventListener('click',()=>{save();log('已手動存檔。','good');render()});
@@ -247,6 +540,19 @@ document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()
 $('closeUiModal').addEventListener('click',closeUiPanel);
 $('uiModalBack').addEventListener('click',e=>{if(e.target===$('uiModalBack'))closeUiPanel()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUiPanel()});
+/* ===== 圖片預留接口套用 ===== */
+function applyImageConfig(){
+ if(IMAGE_CONFIG.backgroundImg){
+   const bg=document.querySelector('.stage-bg');
+   if(bg){bg.style.backgroundImage=`url("${IMAGE_CONFIG.backgroundImg}")`;bg.style.backgroundSize='cover';bg.style.backgroundPosition='center';}
+ }
+ if(IMAGE_CONFIG.heroImg){
+   const body=document.querySelector('.hero-body');
+   if(body){body.innerHTML=`<img src="${IMAGE_CONFIG.heroImg}" alt="劍修" style="max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))">`;}
+ }
+}
+applyImageConfig();
+/* ===== 主循環 ===== */
 let tickHandle=setInterval(()=>{const now=performance.now();let dt=Math.min(.2,(now-lastTick)/1000);lastTick=now;tick(dt);renderAccum+=dt;if(renderAccum>=.15){renderAccum=0;render()}if(Date.now()-lastSave>3000){save();lastSave=Date.now()}},50);
 window.addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
 if(!s.logs.length)log('原型已載入。數值皆為測試值，請先開始掛機。');render();save();
