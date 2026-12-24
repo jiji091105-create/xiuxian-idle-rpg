@@ -3,26 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>九霄問道｜V0.1.6 水墨仙俠戰鬥介面</title>
+<title>九霄問道｜V0.1.7 青藍雲海仙山戰鬥舞台</title>
 <style>
 :root{
-  --bg:#0b1418;--panel:#142122;--panel2:#192b28;--line:#2d4740;--text:#e6eee8;--muted:#9eb4aa;
-  --jade:#82c8a7;--gold:#e5c47b;--red:#df8e83;--blue:#88b7d4;--shadow:0 12px 32px rgba(0,0,0,.35);
-  --ink:#0d1a17;--cyan:#8ff0d0;--gold2:#f6d58b;
+  --panel:#142122;--line:#2d4740;--text:#e6eee8;--muted:#9eb4aa;
+  --jade:#82c8a7;--gold:#e5c47b;--red:#df8e83;--shadow:0 12px 32px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
 body{
   margin:0;
-  background:radial-gradient(ellipse at 20% 0%,#1b302d 0%,transparent 38%),linear-gradient(150deg,#081013,#0d1918 55%,#0b1312);
+  background:radial-gradient(ellipse at 50% 0%,#26465a 0%,transparent 45%),
+    linear-gradient(160deg,#0b151b,#10222a 52%,#0c1718);
   color:var(--text);
   font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;
   min-height:100vh;
 }
 button,select,input{font:inherit}
-button{
-  cursor:pointer;border:1px solid var(--line);color:var(--text);background:#20342e;
-  border-radius:10px;padding:8px 12px;transition:.15s;
-}
+button{cursor:pointer;border:1px solid var(--line);color:var(--text);background:#20342e;border-radius:10px;padding:8px 12px;transition:.15s}
 button:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}
 button:disabled{opacity:.4;cursor:not-allowed}
 .primary{background:linear-gradient(135deg,#2f7557,#24523f);border-color:#4a9472}
@@ -30,206 +27,266 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .danger{background:#572f2b;border-color:#885047}
 .subtle{background:#172622}
 
-/* ===== 整體版面：與第一張圖一致的上下對齊結構 ===== */
 .shell{max-width:1180px;margin:0 auto;padding:14px 14px 26px}
-.topbar{
-  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
-  margin-bottom:10px;
-}
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
 .topbar-left{min-width:240px;flex:0 0 320px}
 .topbar-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
-/* 左上角雙條狀態框 */
+/* 左上狀態框：深色半透明、金黃修為條、紅生命條（第一張圖） */
 .status-box{
-  background:linear-gradient(180deg,rgba(19,33,33,.94),rgba(11,21,22,.94));
-  border:1px solid #38524c;border-radius:12px;padding:10px 12px;
-  box-shadow:var(--shadow);
+  background:linear-gradient(180deg,rgba(9,18,24,.84),rgba(6,13,18,.82));
+  border:1px solid rgba(140,190,210,.42);
+  border-radius:12px;padding:9px 11px;
+  box-shadow:0 10px 24px rgba(0,0,0,.4),inset 0 0 0 1px rgba(255,255,255,.04);
+  backdrop-filter:blur(4px);
 }
 .status-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
-.status-row .k{color:#a9c3b7;white-space:nowrap;font-weight:700}
+.status-row .k{color:#d7e7ee;white-space:nowrap;font-weight:700;text-shadow:0 1px 2px #000}
 .status-row .v{margin-left:auto;color:#eaf3ec;font-size:11px;white-space:nowrap}
-.mini-bar{height:8px;background:#253833;border-radius:99px;overflow:hidden;flex:1;min-width:70px;border:1px solid rgba(255,255,255,.06)}
-.mini-bar>i{display:block;height:100%;border-radius:99px;width:50%}
-.mini-bar.exp>i{background:linear-gradient(90deg,#b88b3c,#f0ce7e)}
-.mini-bar.hp>i{background:linear-gradient(90deg,#8e2e2e,#e2695c)}
+.mini-bar{
+  height:9px;background:rgba(12,24,28,.9);border-radius:99px;overflow:hidden;flex:1;min-width:70px;
+  border:1px solid rgba(170,210,220,.25);box-shadow:inset 0 1px 2px rgba(0,0,0,.5);
+}
+.mini-bar>i{display:block;height:100%;border-radius:99px;width:50%;transition:width .2s ease}
+.mini-bar.exp>i{background:linear-gradient(90deg,#a8792c,#f0cf76 70%,#fff0b8)}
+.mini-bar.hp>i{background:linear-gradient(90deg,#8f2a2a,#e05d4f 70%,#ff9a86)}
 .breakline{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  margin-top:8px;padding-top:8px;border-top:1px solid rgba(120,170,145,.22);
-  font-size:10px;color:#9eb4aa;
+  margin-top:7px;padding-top:7px;border-top:1px solid rgba(130,185,200,.2);
+  font-size:10px;color:#a9c4cc;
 }
 .breakline button{padding:5px 9px;font-size:11px;border-radius:8px;min-width:64px}
 
-/* 右上功能列（第一張圖圖示按鈕） */
+/* 右上六個功能鍵（第一張圖） */
 .top-btn{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
-  width:64px;height:64px;padding:5px 4px;border-radius:12px;
-  background:linear-gradient(180deg,#1b3532,#122321);
-  border:1px solid #44665d;color:#dcebe2;font-size:11px;
-  box-shadow:0 6px 16px rgba(0,0,0,.3);
+  width:62px;height:62px;padding:5px 4px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(24,50,66,.9),rgba(10,24,32,.92));
+  border:1px solid rgba(130,190,215,.5);color:#dcecf2;font-size:11px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);
 }
 .top-btn .ico{
-  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
-  font-size:17px;background:radial-gradient(circle at 35% 30%,#3a7f68,#173a31);
-  border:1px solid rgba(160,220,195,.35);
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,#5bb5e0,#174566);
+  border:1px solid rgba(170,225,250,.55);box-shadow:0 0 12px rgba(90,190,240,.35);
 }
-.top-btn span{line-height:1.1}
+.top-btn span{line-height:1.1;text-shadow:0 1px 2px #000}
 
-/* 舞台外框與底部 HUD 同一寬度 */
+/* 舞台外框 */
 .stage-wrap{
   width:100%;position:relative;border-radius:16px;overflow:hidden;
-  border:1px solid #4a6a60;background:#0d1a17;
-  box-shadow:0 18px 48px rgba(0,0,0,.45);
+  border:1px solid rgba(150,200,215,.55);
+  background:#0c1920;box-shadow:0 18px 48px rgba(0,0,0,.5);
 }
-.stage{position:relative;width:100%;height:430px;overflow:hidden;isolation:isolate}
+.stage{position:relative;width:100%;height:460px;overflow:hidden;isolation:isolate}
 
-/* 第二張圖畫風：青藍雲海仙山 */
+/* ===== 第二張圖畫風：青藍雲海仙山、宮殿瀑布、櫻花與石欄杆 ===== */
 .stage-bg{
   position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;
   background-image:
-    radial-gradient(ellipse at 50% 18%,rgba(230,246,255,.55),transparent 45%),
-    radial-gradient(ellipse at 22% 34%,rgba(120,165,170,.42),transparent 52%),
-    radial-gradient(ellipse at 78% 30%,rgba(96,148,160,.40),transparent 50%),
-    linear-gradient(180deg,#8fc4dc 0%,#b8dce8 20%,#7ea9ad 42%,#4e7b74 64%,#2c4c44 82%,#1d342e 100%);
+    radial-gradient(ellipse at 50% 14%,rgba(238,250,255,.85),transparent 46%),
+    radial-gradient(ellipse at 20% 32%,rgba(150,200,215,.55),transparent 50%),
+    radial-gradient(ellipse at 80% 30%,rgba(130,186,205,.55),transparent 50%),
+    linear-gradient(180deg,#8fc9e6 0%,#b7e0ee 18%,#7fb4be 40%,#4f7f7c 62%,#32574f 80%,#203b33 100%);
 }
 .stage-bg::before{
   content:"";position:absolute;inset:0;
   background-image:
-    radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.45) 0 12%,transparent 40%),
-    radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.30) 0 10%,transparent 34%),
-    radial-gradient(ellipse at 82% 48%,rgba(255,255,255,.32) 0 10%,transparent 34%);
-  filter:blur(2px);z-index:0;
+    radial-gradient(ellipse at 50% 42%,rgba(255,255,255,.55) 0 10%,transparent 36%),
+    radial-gradient(ellipse at 18% 46%,rgba(255,255,255,.38) 0 9%,transparent 32%),
+    radial-gradient(ellipse at 84% 45%,rgba(255,255,255,.42) 0 9%,transparent 32%);
+  filter:blur(2px);
 }
 .stage-bg::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:44%;
-  background:linear-gradient(180deg,transparent,rgba(15,28,24,.62) 55%,rgba(10,20,18,.88));
-  z-index:0;
+  content:"";position:absolute;left:0;right:0;bottom:0;height:48%;
+  background:linear-gradient(180deg,transparent,rgba(22,44,40,.42) 45%,rgba(10,22,18,.84));
 }
-/* 遠山宮殿／瀑布層 */
+
+/* 遠山層：青綠山脈剪影 */
 .far-mountains{
-  position:absolute;left:0;right:0;top:0;height:66%;z-index:1;pointer-events:none;
+  position:absolute;left:0;right:0;top:0;height:70%;z-index:1;pointer-events:none;
   background:
-    radial-gradient(ellipse at 50% 22%,rgba(70,96,96,.65) 0 16%,transparent 40%),
-    radial-gradient(ellipse at 32% 34%,rgba(54,86,84,.55) 0 14%,transparent 36%),
-    radial-gradient(ellipse at 70% 32%,rgba(54,86,84,.55) 0 14%,transparent 36%);
-  filter:blur(.6px);
+    radial-gradient(ellipse at 50% 18%,rgba(52,84,88,.78) 0 18%,transparent 42%),
+    radial-gradient(ellipse at 30% 32%,rgba(44,76,78,.65) 0 15%,transparent 38%),
+    radial-gradient(ellipse at 72% 30%,rgba(44,76,78,.65) 0 15%,transparent 38%),
+    radial-gradient(ellipse at 14% 50%,rgba(36,64,62,.55) 0 14%,transparent 34%),
+    radial-gradient(ellipse at 88% 48%,rgba(36,64,62,.55) 0 14%,transparent 34%);
+  filter:blur(.8px);
 }
+
+/* 中央仙山宮殿群 */
 .palace{
-  position:absolute;left:50%;top:8%;width:180px;height:94px;margin-left:-90px;z-index:2;
-  opacity:.92;pointer-events:none;
+  position:absolute;left:50%;top:6%;width:240px;height:120px;margin-left:-120px;z-index:2;pointer-events:none;
+  opacity:.95;
 }
 .palace::before{
-  content:"";position:absolute;left:22px;top:18px;width:136px;height:56px;
-  background:linear-gradient(180deg,rgba(228,236,230,.92),rgba(150,176,170,.78));
-  clip-path:polygon(50% 0,100% 34%,88% 34%,88% 100%,12% 100%,12% 34%,0 34%);
-  box-shadow:0 10px 24px rgba(0,0,0,.25);
+  content:"";position:absolute;left:26px;top:26px;width:188px;height:72px;
+  background:linear-gradient(180deg,rgba(236,244,240,.96),rgba(160,186,180,.86));
+  clip-path:polygon(50% 0,100% 32%,88% 32%,88% 100%,12% 100%,12% 32%,0 32%);
+  box-shadow:0 12px 28px rgba(0,0,0,.28);
 }
 .palace::after{
-  content:"";position:absolute;left:52px;top:34px;width:64px;height:38px;
-  background:repeating-linear-gradient(90deg,rgba(86,112,108,.75) 0 7px,rgba(226,236,230,.72) 7px 13px);
-  opacity:.8;
+  content:"";position:absolute;left:66px;top:48px;width:106px;height:46px;
+  background:repeating-linear-gradient(90deg,rgba(92,120,116,.82) 0 8px,rgba(232,242,236,.78) 8px 15px);
+  opacity:.85;
 }
-/* 櫻花樹與瀑布小景 */
+/* 左側粉白櫻花樹 */
 .blossom{
-  position:absolute;left:-10px;top:16%;width:150px;height:150px;z-index:2;pointer-events:none;
+  position:absolute;left:-18px;top:10%;width:190px;height:190px;z-index:2;pointer-events:none;
   background:
-    radial-gradient(circle at 38% 42%,rgba(255,190,205,.86) 0 12%,transparent 13%),
-    radial-gradient(circle at 54% 34%,rgba(255,175,196,.82) 0 14%,transparent 15%),
-    radial-gradient(circle at 66% 48%,rgba(255,200,212,.78) 0 12%,transparent 13%),
-    radial-gradient(circle at 44% 56%,rgba(250,165,190,.72) 0 14%,transparent 15%);
-  filter:blur(.5px);
+    radial-gradient(circle at 36% 36%,rgba(255,214,224,.94) 0 10%,transparent 11%),
+    radial-gradient(circle at 52% 26%,rgba(255,196,214,.9) 0 12%,transparent 13%),
+    radial-gradient(circle at 66% 40%,rgba(255,222,232,.88) 0 11%,transparent 12%),
+    radial-gradient(circle at 44% 52%,rgba(250,184,206,.86) 0 12%,transparent 13%),
+    radial-gradient(circle at 60% 60%,rgba(255,206,220,.82) 0 11%,transparent 12%),
+    radial-gradient(circle at 28% 58%,rgba(244,170,196,.78) 0 11%,transparent 12%);
+  filter:blur(.4px);
 }
+.blossom::after{
+  content:"";position:absolute;left:72px;bottom:0;width:16px;height:130px;
+  background:linear-gradient(180deg,rgba(74,52,44,.1),rgba(66,46,38,.85));
+  border-radius:8px;transform:rotate(-6deg);
+  box-shadow:-22px 26px 0 -2px rgba(66,46,38,.7),20px 34px 0 -3px rgba(66,46,38,.65);
+}
+/* 右側石橋與雲瀑 */
 .bridge{
-  position:absolute;right:14%;top:32%;width:150px;height:18px;z-index:2;pointer-events:none;
-  border-top:4px solid rgba(230,238,232,.65);border-radius:50%;
-  box-shadow:0 8px 16px rgba(0,0,0,.2);
+  position:absolute;right:8%;top:30%;width:190px;height:22px;z-index:2;pointer-events:none;
+  border-top:5px solid rgba(236,244,240,.72);border-radius:50%;
+  box-shadow:0 10px 18px rgba(0,0,0,.22);
 }
-.bamboo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45}
-.bamboo i{position:absolute;bottom:0;width:5px;height:100%;border-radius:3px;background:linear-gradient(180deg,rgba(40,78,60,.05),rgba(30,62,48,.75))}
-.bamboo i:nth-child(1){left:4%;height:86%;transform:rotate(2deg)}
-.bamboo i:nth-child(2){left:9%;height:72%;transform:rotate(-2deg);opacity:.65}
-.bamboo i:nth-child(3){left:91%;height:80%;transform:rotate(-2deg)}
-.bamboo i:nth-child(4){left:96%;height:66%;transform:rotate(2deg);opacity:.6}
+.waterfall{
+  position:absolute;left:50%;top:38%;width:26px;height:38%;margin-left:-13px;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(240,252,255,.75),rgba(190,228,238,.4) 60%,transparent);
+  filter:blur(1px);opacity:.8;border-radius:0 0 40% 40%;
+}
+.bamboo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.42}
+.bamboo i{
+  position:absolute;bottom:0;width:5px;height:100%;border-radius:3px;
+  background:linear-gradient(180deg,rgba(44,86,68,.06),rgba(32,66,52,.78));
+}
+.bamboo i:nth-child(1){left:3%;height:88%;transform:rotate(2deg)}
+.bamboo i:nth-child(2){left:8%;height:74%;transform:rotate(-2deg);opacity:.65}
+.bamboo i:nth-child(3){left:92%;height:82%;transform:rotate(-2deg)}
+.bamboo i:nth-child(4){left:97%;height:68%;transform:rotate(2deg);opacity:.6}
 
-.ground{
-  position:absolute;left:0;right:0;bottom:0;height:27%;z-index:2;pointer-events:none;
+/* 石欄杆＋草地戰鬥平台（第二張圖） */
+.stone-rail{
+  position:absolute;left:0;right:0;bottom:28%;height:26px;z-index:3;pointer-events:none;
   background:
-    radial-gradient(ellipse at 30% 0%,rgba(190,205,190,.28),transparent 60%),
-    linear-gradient(180deg,rgba(50,72,62,.15),rgba(20,36,30,.78) 45%,rgba(12,22,18,.92));
+    linear-gradient(180deg,rgba(214,226,220,.65),rgba(150,170,162,.5));
+  border-top:2px solid rgba(238,246,242,.5);
+  box-shadow:inset 0 -2px 0 rgba(60,82,74,.35);
+  opacity:.9;
+}
+.stone-rail::after{
+  content:"";position:absolute;left:0;right:0;bottom:-6px;height:10px;
+  background:repeating-linear-gradient(90deg,rgba(198,212,204,.55) 0 34px,transparent 34px 68px);
+  opacity:.65;
+}
+.ground{
+  position:absolute;left:0;right:0;bottom:0;height:29%;z-index:3;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 34% 0%,rgba(205,216,198,.35),transparent 62%),
+    radial-gradient(ellipse at 72% 4%,rgba(186,204,186,.28),transparent 60%),
+    linear-gradient(180deg,rgba(126,148,124,.25),rgba(52,78,60,.55) 40%,rgba(18,34,26,.92));
 }
 .ground::before{
-  content:"";position:absolute;left:0;right:0;top:10px;height:10px;
-  background:repeating-linear-gradient(90deg,rgba(210,220,205,.20) 0 28px,transparent 28px 56px);
-  opacity:.45;
+  content:"";position:absolute;left:0;right:0;top:8px;height:20px;
+  background:
+    radial-gradient(circle at 18% 40%,rgba(64,106,74,.75) 0 4%,transparent 5%),
+    radial-gradient(circle at 42% 60%,rgba(58,98,70,.7) 0 4%,transparent 5%),
+    radial-gradient(circle at 66% 30%,rgba(64,106,74,.72) 0 4%,transparent 5%),
+    radial-gradient(circle at 86% 56%,rgba(58,98,70,.68) 0 4%,transparent 5%);
+  opacity:.85;
 }
 
-/* 劍修（定點、呼吸律動） */
+/* ===== 劍修：青白飄逸道袍、長髮束冠、持劍朝向怪物 ===== */
 .hero-wrap{
-  position:absolute;left:11%;bottom:12%;width:150px;height:210px;z-index:5;
+  position:absolute;left:9%;bottom:13%;width:160px;height:218px;z-index:6;
   transform-origin:bottom center;animation:heroBreath 3.2s ease-in-out infinite;
 }
 .hero-body{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
-.hero-figure{position:relative;width:96px;height:168px}
-/* 頭 */
+.hero-figure{position:relative;width:110px;height:176px}
 .hero-head{
-  position:absolute;left:50%;top:0;width:38px;height:38px;margin-left:-19px;border-radius:50%;
-  background:radial-gradient(circle at 35% 30%,#f5ead4,#d8c39e 68%,#b7986f);
-  box-shadow:0 0 0 2px rgba(120,150,130,.25),0 4px 10px rgba(0,0,0,.25);
+  position:absolute;left:50%;top:0;width:40px;height:40px;margin-left:-20px;border-radius:50%;
+  background:radial-gradient(circle at 36% 30%,#fff2dc,#e2c9a4 66%,#bd9a70);
+  box-shadow:0 0 0 2px rgba(130,170,160,.28),0 4px 10px rgba(0,0,0,.28);
 }
 .hero-hair{
-  position:absolute;left:50%;top:-4px;width:44px;height:24px;margin-left:-22px;
-  border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#2d3b34,#18231f);
+  position:absolute;left:50%;top:-5px;width:48px;height:30px;margin-left:-24px;
+  border-radius:50% 50% 38% 38%;background:linear-gradient(180deg,#2f4038,#17231e);
+}
+.hero-hair::after{
+  content:"";position:absolute;right:-6px;top:12px;width:12px;height:52px;border-radius:8px;
+  background:linear-gradient(180deg,#263730,#141f1a);transform:rotate(-8deg);
 }
 .hero-bun{
-  position:absolute;left:50%;top:-14px;width:18px;height:18px;margin-left:-9px;border-radius:50%;
-  background:#243029;border:2px solid #39483f;
+  position:absolute;left:50%;top:-15px;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:#22302a;border:2px solid #3c4d44;
 }
-/* 五官（面朝右側怪物） */
-.hero-brow{position:absolute;top:12px;width:11px;height:2.2px;border-radius:2px;background:#26362f}
-.hero-brow.left{left:6px;transform:rotate(-8deg)}
-.hero-brow.right{left:20px;transform:rotate(8deg)}
-.hero-eye{position:absolute;top:16px;width:5px;height:5px;border-radius:50%;background:#1c2a24;box-shadow:0 0 0 1px rgba(230,240,232,.35)}
-.hero-eye.left{left:9px}.hero-eye.right{left:22px}
-.hero-eye::after{content:"";position:absolute;left:1.5px;top:1px;width:1.6px;height:1.6px;border-radius:50%;background:#f4fbf6}
-.hero-nose{position:absolute;left:25px;top:20px;width:3px;height:6px;border-radius:2px;background:rgba(160,120,90,.5);transform:rotate(8deg)}
-.hero-mouth{position:absolute;left:16px;top:28px;width:10px;height:2px;border-radius:2px;background:rgba(150,90,80,.72)}
-/* 道袍 */
+.hero-crown{
+  position:absolute;left:50%;top:-8px;width:22px;height:8px;margin-left:-11px;border-radius:4px;
+  background:linear-gradient(90deg,#e5c47b,#9a7a3c);box-shadow:0 0 8px rgba(229,196,123,.5);
+}
+.hero-brow{position:absolute;top:13px;width:11px;height:2.2px;border-radius:2px;background:#26362f}
+.hero-brow.left{left:7px;transform:rotate(-8deg)}
+.hero-brow.right{left:21px;transform:rotate(8deg)}
+.hero-eye{position:absolute;top:17px;width:5px;height:5px;border-radius:50%;background:#1a2a24;box-shadow:0 0 0 1px rgba(230,240,232,.4)}
+.hero-eye.left{left:10px}.hero-eye.right{left:23px}
+.hero-eye::after{content:"";position:absolute;left:1.5px;top:1px;width:1.6px;height:1.6px;border-radius:50%;background:#f6fff9}
+.hero-nose{position:absolute;left:26px;top:21px;width:3px;height:6px;border-radius:2px;background:rgba(160,120,90,.5);transform:rotate(8deg)}
+.hero-mouth{position:absolute;left:17px;top:29px;width:10px;height:2px;border-radius:2px;background:rgba(150,90,80,.72)}
 .hero-robe{
-  position:absolute;left:50%;top:32px;width:76px;height:124px;margin-left:-38px;
-  border-radius:28px 28px 20px 20px;
-  background:linear-gradient(180deg,#eef6f0 0%,#d4e7dc 38%,#9fc4b0 74%,#6f9d88 100%);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.28);
+  position:absolute;left:50%;top:34px;width:84px;height:132px;margin-left:-42px;
+  border-radius:30px 30px 22px 22px;
+  background:linear-gradient(180deg,#f3faf6 0%,#d6e9e0 34%,#a6c9b8 70%,#6f9f8b 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.42),0 10px 20px rgba(0,0,0,.3);
 }
 .hero-robe::before{
-  content:"";position:absolute;left:50%;top:0;width:11px;height:100%;margin-left:-5.5px;
-  background:linear-gradient(180deg,#7fb89c,#4e8570);opacity:.55;
+  content:"";position:absolute;left:50%;top:0;width:12px;height:100%;margin-left:-6px;
+  background:linear-gradient(180deg,#83bda0,#4b846e);opacity:.55;
 }
 .hero-robe::after{
-  content:"";position:absolute;left:50%;top:26px;width:30px;height:68px;margin-left:-15px;
-  border-radius:14px;background:rgba(80,140,110,.22);
+  content:"";position:absolute;left:50%;top:28px;width:34px;height:72px;margin-left:-17px;
+  border-radius:16px;background:rgba(84,146,116,.22);
 }
 .hero-sleeve{
-  position:absolute;top:46px;width:24px;height:68px;border-radius:15px;
-  background:linear-gradient(180deg,#eef6f0,#b9d6c5);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);
+  position:absolute;top:50px;width:26px;height:74px;border-radius:16px;
+  background:linear-gradient(180deg,#f3faf6,#b9d8c8);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35);
 }
-.hero-sleeve.left{left:-10px;transform:rotate(6deg)}
-.hero-sleeve.right{right:-10px;transform:rotate(-8deg)}
+.hero-sleeve.left{left:-11px;transform:rotate(7deg)}
+.hero-sleeve.right{right:-11px;transform:rotate(-9deg)}
 .hero-sash{
-  position:absolute;left:50%;top:84px;width:68px;height:11px;margin-left:-34px;border-radius:6px;
-  background:linear-gradient(90deg,#d9b76a,#8a6a33);box-shadow:0 2px 6px rgba(0,0,0,.3);
+  position:absolute;left:50%;top:88px;width:74px;height:12px;margin-left:-37px;border-radius:6px;
+  background:linear-gradient(90deg,#e5c47b,#8a6a33);box-shadow:0 2px 6px rgba(0,0,0,.32);
 }
 .hero-boots{
-  position:absolute;left:50%;bottom:0;width:48px;height:15px;margin-left:-24px;
-  border-radius:0 0 10px 10px;background:linear-gradient(180deg,#3a4b42,#1c2823);
+  position:absolute;left:50%;bottom:0;width:52px;height:16px;margin-left:-26px;
+  border-radius:0 0 11px 11px;background:linear-gradient(180deg,#3c4e45,#1b2822);
 }
-/* 飛劍：腰際／胸前高度，懸浮朝右 */
+/* 手持長劍（第二張圖姿勢：右手前伸） */
+.hero-hand-sword{
+  position:absolute;left:78px;top:86px;width:82px;height:10px;z-index:8;
+  transform-origin:left center;transform:rotate(12deg);
+  filter:drop-shadow(0 0 8px rgba(120,220,190,.7));
+}
+.hero-hand-sword .blade{
+  position:absolute;left:0;top:50%;width:74px;height:4px;margin-top:-2px;border-radius:3px;
+  background:linear-gradient(90deg,#e6fff8,#8fe6cc 50%,#3e9e88);
+}
+.hero-hand-sword .hilt{
+  position:absolute;left:-8px;top:50%;width:12px;height:7px;margin-top:-3.5px;border-radius:3px;
+  background:linear-gradient(180deg,#e5c47b,#7e6637);
+}
+/* 懸浮飛劍：腰際／胸前高度、朝右 */
 .flying-sword{
-  position:absolute;left:78px;top:82px;width:96px;height:13px;z-index:8;
+  position:absolute;left:70px;top:104px;width:102px;height:13px;z-index:9;
   transform-origin:left center;animation:swordFloat 2.6s ease-in-out infinite;
   filter:drop-shadow(0 0 11px rgba(120,220,190,.9));
 }
 .flying-sword .blade{
-  position:absolute;left:0;top:50%;width:74px;height:5px;margin-top:-2.5px;border-radius:3px;
+  position:absolute;left:0;top:50%;width:78px;height:5px;margin-top:-2.5px;border-radius:3px;
   background:linear-gradient(90deg,#d9fff2,#7fe0c2 45%,#3d9d84);
   box-shadow:0 0 12px rgba(120,230,200,.9);
 }
@@ -240,7 +297,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .flying-sword .hilt{position:absolute;left:-10px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:3px;background:linear-gradient(180deg,#e5c47b,#7e6637)}
 .flying-sword .guard{position:absolute;left:2px;top:50%;width:4px;height:17px;margin-top:-8.5px;border-radius:2px;background:#b98f4a}
 .hero-aura{
-  position:absolute;left:50%;bottom:-6px;width:150px;height:28px;margin-left:-75px;border-radius:50%;
+  position:absolute;left:50%;bottom:-6px;width:160px;height:30px;margin-left:-80px;border-radius:50%;
   background:radial-gradient(ellipse,rgba(130,220,190,.35),transparent 70%);
   filter:blur(2px);z-index:3;animation:auraPulse 3.2s ease-in-out infinite;
 }
@@ -251,93 +308,94 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .hero-wrap.attack .flying-sword{animation:swordStrike .38s ease-out}
 @keyframes heroLunge{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(34px) rotate(-6deg)}60%{transform:translateX(52px) rotate(-10deg)}100%{transform:translateX(0) rotate(0)}}
 @keyframes swordStrike{0%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(30px,-14px) rotate(18deg) scale(1.08)}60%{transform:translate(58px,-4px) rotate(34deg) scale(1.12)}100%{transform:translate(0,0) rotate(-4deg) scale(1)}}
-
-/* 怪物站位 */
-.monster-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
-.monster-unit{position:absolute;bottom:10%;width:112px;height:128px;transform-origin:bottom center;transition:transform .12s ease}
-.monster-unit .m-shadow{position:absolute;left:50%;bottom:-4px;width:82px;height:15px;margin-left:-41px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.48),transparent 70%)}
+/* ===== 妖物站位與造型 ===== */
+.monster-layer{position:absolute;inset:0;z-index:7;pointer-events:none}
+.monster-unit{position:absolute;bottom:10%;width:118px;height:134px;transform-origin:bottom center;transition:transform .12s ease}
+.monster-unit .m-shadow{position:absolute;left:50%;bottom:-4px;width:88px;height:16px;margin-left:-44px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%)}
 .monster-unit .m-body{
-  position:absolute;left:50%;bottom:6px;width:92px;height:100px;margin-left:-46px;
-  display:flex;align-items:center;justify-content:center;font-size:56px;
-  filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:filter .12s ease;
+  position:absolute;left:50%;bottom:6px;width:98px;height:104px;margin-left:-49px;
+  display:flex;align-items:center;justify-content:center;font-size:58px;
+  filter:drop-shadow(0 8px 10px rgba(0,0,0,.5));transition:filter .12s ease;
 }
+.monster-unit .m-body img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .monster-unit .m-name{
-  position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:10px;color:#e9f3ec;
-  background:rgba(12,26,22,.72);border:1px solid rgba(120,170,145,.4);padding:1px 6px;border-radius:20px;white-space:nowrap;
+  position:absolute;left:50%;top:-10px;transform:translateX(-50%);font-size:10px;color:#eaf4ee;
+  background:rgba(8,22,18,.78);border:1px solid rgba(140,190,165,.42);padding:1px 6px;border-radius:20px;white-space:nowrap;
 }
 .monster-unit .m-hpbar{
-  position:absolute;left:50%;bottom:-2px;width:78px;height:5px;margin-left:-39px;border-radius:4px;
-  background:rgba(20,35,30,.85);overflow:hidden;border:1px solid rgba(120,170,145,.35);
+  position:absolute;left:50%;bottom:-2px;width:84px;height:6px;margin-left:-42px;border-radius:4px;
+  background:rgba(10,22,18,.88);overflow:hidden;border:1px solid rgba(150,200,175,.4);
 }
 .monster-unit .m-hpbar i{display:block;height:100%;background:linear-gradient(90deg,#c9473f,#f0b08a);width:100%}
 .monster-unit .m-focus{
-  position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);font-size:9px;color:#f1cf87;
-  border:1px solid #78613c;background:rgba(40,32,18,.85);padding:1px 6px;border-radius:20px;
+  position:absolute;left:50%;bottom:-30px;transform:translateX(-50%);font-size:9px;color:#f1cf87;
+  border:1px solid #78613c;background:rgba(40,32,18,.88);padding:1px 6px;border-radius:20px;
   white-space:nowrap;box-shadow:0 0 10px rgba(229,196,123,.55);
 }
 .monster-unit .m-ring{
-  position:absolute;left:50%;bottom:-14px;width:94px;height:24px;margin-left:-47px;border-radius:50%;
-  border:2px solid rgba(229,196,123,.9);
-  box-shadow:0 0 14px rgba(229,196,123,.75),inset 0 0 10px rgba(229,196,123,.35);
+  position:absolute;left:50%;bottom:-14px;width:100px;height:26px;margin-left:-50px;border-radius:50%;
+  border:2px solid rgba(229,196,123,.92);
+  box-shadow:0 0 16px rgba(229,196,123,.8),inset 0 0 10px rgba(229,196,123,.35);
   animation:focusRing 1.6s ease-in-out infinite;
 }
 @keyframes focusRing{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.monster-unit.front{width:116px;height:132px}
-.monster-unit.back{width:94px;height:108px;opacity:.92;transform:scale(.88)}
-.monster-unit.back .m-body{font-size:46px}
+.monster-unit.front{width:122px;height:138px}
+.monster-unit.back{width:98px;height:112px;opacity:.92;transform:scale(.88)}
+.monster-unit.back .m-body{font-size:48px}
 .monster-unit.hit .m-body{animation:monsterShake .26s ease-out;filter:brightness(2.6) drop-shadow(0 0 12px rgba(255,255,255,.9))}
 @keyframes monsterShake{0%{transform:translate(0,0) scale(1)}20%{transform:translate(-7px,2px) scale(1.05)}40%{transform:translate(7px,-2px) scale(.98)}60%{transform:translate(-5px,1px) scale(1.03)}80%{transform:translate(4px,0) scale(1)}100%{transform:translate(0,0) scale(1)}}
 .monster-unit.dying{animation:monsterDie .42s ease-in forwards}
 @keyframes monsterDie{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) translateY(-16px)}}
 
-/* 劍氣與傷害數字 */
-.sword-qi{position:absolute;z-index:9;width:58px;height:18px;pointer-events:none;transform-origin:left center;filter:drop-shadow(0 0 8px rgba(130,230,200,.95))}
-.sword-qi::before{content:"";position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,rgba(200,255,240,.1),#8ff0d0 40%,#e6fff8 85%,#fff)}
-.sword-qi::after{content:"";position:absolute;right:-8px;top:50%;width:21px;height:21px;margin-top:-10.5px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,245,.95),rgba(100,220,190,.4) 55%,transparent 72%)}
-.dmg-float{position:absolute;z-index:10;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 8px rgba(120,230,200,.55);pointer-events:none;animation:dmgFloat .85s ease-out forwards;white-space:nowrap}
-.dmg-float.crit{font-size:27px;color:#ffe27a;text-shadow:0 0 10px rgba(255,120,80,.9),0 2px 6px rgba(0,0,0,.9),0 0 18px rgba(255,180,90,.75)}
+/* 劍氣、傷害數字、空場提示 */
+.sword-qi{position:absolute;z-index:10;width:62px;height:20px;pointer-events:none;transform-origin:left center;filter:drop-shadow(0 0 9px rgba(130,230,200,.95))}
+.sword-qi::before{content:"";position:absolute;left:0;top:50%;width:100%;height:5px;margin-top:-2.5px;border-radius:4px;background:linear-gradient(90deg,rgba(200,255,240,.1),#8ff0d0 40%,#e6fff8 85%,#fff)}
+.sword-qi::after{content:"";position:absolute;right:-9px;top:50%;width:23px;height:23px;margin-top:-11.5px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,245,.95),rgba(100,220,190,.4) 55%,transparent 72%)}
+.dmg-float{position:absolute;z-index:11;font-weight:800;font-size:19px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 8px rgba(120,230,200,.55);pointer-events:none;animation:dmgFloat .85s ease-out forwards;white-space:nowrap}
+.dmg-float.crit{font-size:29px;color:#ffe27a;text-shadow:0 0 10px rgba(255,120,80,.9),0 2px 6px rgba(0,0,0,.9),0 0 18px rgba(255,180,90,.75)}
 @keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,0) scale(.7)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-68px) scale(.95)}}
 .stage-empty{
-  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;font-size:12px;color:#c4d9ca;
-  background:rgba(12,26,22,.72);border:1px dashed #3c574b;border-radius:12px;padding:10px 16px;white-space:nowrap;pointer-events:none;
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;font-size:12px;color:#d4e6dc;
+  background:rgba(10,24,20,.76);border:1px dashed rgba(130,180,160,.55);border-radius:12px;padding:10px 16px;
+  white-space:nowrap;pointer-events:none;
 }
 
-/* 舞台底部 HUD：左下戰鬥紀錄＋右下技能格（第一張圖） */
+/* 舞台底部 HUD：左下戰鬥紀錄＋右下四格技能（第一張圖） */
 .stage-hud{
-  position:absolute;left:0;right:0;bottom:0;z-index:11;
+  position:absolute;left:0;right:0;bottom:0;z-index:12;
   display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
   padding:12px 14px;pointer-events:none;
-  background:linear-gradient(180deg,transparent,rgba(5,12,10,.72));
+  background:linear-gradient(180deg,transparent,rgba(4,10,12,.78));
 }
 .hud-log{
-  width:44%;max-width:470px;height:112px;overflow:auto;pointer-events:auto;
+  width:44%;max-width:480px;height:118px;overflow:auto;pointer-events:auto;
   display:flex;flex-direction:column-reverse;gap:4px;padding:8px 10px;
-  background:linear-gradient(180deg,rgba(12,24,21,.82),rgba(8,16,14,.88));
-  border:1px solid rgba(130,175,150,.35);border-radius:12px;
-  box-shadow:0 8px 22px rgba(0,0,0,.35);
+  background:linear-gradient(180deg,rgba(8,18,20,.86),rgba(4,10,12,.9));
+  border:1px solid rgba(140,190,205,.38);border-radius:12px;
+  box-shadow:0 8px 22px rgba(0,0,0,.38);
 }
-.logline{font-size:11px;color:#c9dbd0;border-left:2px solid #42694f;padding:2px 6px;background:rgba(13,28,23,.55);border-radius:0 6px 6px 0}
-.logline .time{color:#789688;margin-right:6px}
+.logline{font-size:11px;color:#cfe0d6;border-left:2px solid #42694f;padding:2px 6px;background:rgba(12,26,22,.55);border-radius:0 6px 6px 0}
+.logline .time{color:#7c9a96;margin-right:6px}
 .logline.good{border-color:#a6c879}
 .logline.bad{border-color:#bd6f67}
 
 .hud-skills{display:flex;gap:8px;pointer-events:auto;align-items:flex-end}
 .skill-slot{
-  width:62px;height:72px;border-radius:12px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-  background:linear-gradient(180deg,rgba(22,44,46,.92),rgba(10,22,22,.92));
-  border:1px solid rgba(130,190,175,.45);color:#d9ece2;font-size:10px;
-  box-shadow:0 6px 18px rgba(0,0,0,.4);
+  width:64px;height:74px;border-radius:12px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(180deg,rgba(20,48,58,.94),rgba(8,20,22,.94));
+  border:1px solid rgba(150,210,230,.5);color:#e0f2f7;font-size:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.12);
 }
 .skill-slot .s-ico{
-  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;
-  background:radial-gradient(circle at 35% 30%,#4aa6d6,#163a52);
-  border:1px solid rgba(150,220,255,.45);box-shadow:0 0 12px rgba(90,190,255,.35);
+  width:36px;height:36px;border-radius:9px;display:grid;place-items:center;font-size:18px;
+  background:radial-gradient(circle at 35% 30%,#6cc7f0,#16405c);
+  border:1px solid rgba(170,230,255,.55);box-shadow:0 0 14px rgba(90,190,255,.4);
 }
-.skill-slot.locked{opacity:.75}
+.skill-slot.locked{opacity:.78}
 .skill-slot.locked .s-ico{background:radial-gradient(circle at 35% 30%,#4a5a5a,#1a2424);box-shadow:none}
 
-/* 功能面板彈窗（保留原本背包／能力／裝備，加上技能／商城／設定頁） */
-.ui-modal-back{position:fixed;inset:0;background:rgba(2,8,7,.78);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+/* 功能彈窗與面板（沿用原功能） */
+.ui-modal-back{position:fixed;inset:0;background:rgba(2,8,7,.8);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
 .ui-modal-back.open{display:flex}
 .ui-modal{width:min(780px,96vw);max-height:min(86vh,900px);overflow:hidden;background:linear-gradient(180deg,#1b302a,#12221e);border:1px solid #527461;border-radius:18px;box-shadow:0 24px 70px #000b;display:flex;flex-direction:column}
 .ui-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 10px}
@@ -351,7 +409,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .ui-pane{display:none}
 .ui-pane.active{display:block}
 .ui-pane .panel{box-shadow:none;background:rgba(13,28,23,.5)}
-.ui-pane .two{margin-top:12px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .setting{background:#10201c;border:1px solid #2b443b;border-radius:12px;padding:12px}
 .setting label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}
@@ -376,9 +433,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .items{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
 .item{display:flex;align-items:center;justify-content:space-between;background:#10201c;border:1px solid #2a4138;border-radius:9px;padding:8px 9px;font-size:11px}
 .item b{font-size:13px;color:#e6d39a}
-.breakdesc{font-size:11px;color:var(--muted);margin:7px 0}
 .tag-warn{color:#edc77e}
-.tag-ok{color:#9bd0ab}
 .dead{color:#f19b8f;font-weight:700}
 .modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
 .modal{max-width:420px;width:100%;padding:18px;background:#172722;border:1px solid #63826f;border-radius:16px;box-shadow:0 20px 50px #0008}
@@ -386,44 +441,42 @@ button:disabled{opacity:.4;cursor:not-allowed}
 .modal p{font-size:12px;color:var(--muted)}
 .sub{font-size:11px;color:var(--muted)}
 
-/* 響應式：手機直螢幕舞台比例協調 */
+/* 響應式 */
 @media(max-width:900px){
   .topbar{flex-direction:column;align-items:stretch}
   .topbar-left{flex:1 1 auto;width:100%}
   .topbar-right{justify-content:space-between}
   .top-btn{width:calc((100% - 40px)/6);min-width:52px;height:58px}
-  .stage{height:360px}
-  .hero-wrap{left:6%;bottom:18%;transform:scale(.82);transform-origin:bottom left}
-  .monster-unit{width:88px;height:104px}
-  .monster-unit .m-body{font-size:44px;width:72px;height:78px;margin-left:-36px}
-  .monster-unit.front{width:92px;height:108px}
-  .monster-unit.back{width:76px;height:90px}
-  .monster-unit.back .m-body{font-size:36px}
-  .hud-log{width:52%;height:96px}
-  .skill-slot{width:56px;height:66px}
+  .stage{height:380px}
+  .hero-wrap{left:5%;bottom:18%;transform:scale(.84);transform-origin:bottom left}
+  .monster-unit{width:92px;height:108px}
+  .monster-unit .m-body{font-size:46px;width:76px;height:82px;margin-left:-38px}
+  .monster-unit.front{width:96px;height:112px}
+  .monster-unit.back{width:78px;height:92px}
+  .monster-unit.back .m-body{font-size:38px}
+  .hud-log{width:52%;height:100px}
+  .skill-slot{width:58px;height:68px}
 }
 @media(max-width:620px){
   .shell{padding:10px 8px 22px}
-  .stage{height:320px}
-  .hero-wrap{left:4%;bottom:22%;transform:scale(.72);transform-origin:bottom left}
-  .flying-sword{left:74px;top:80px}
-  .monster-unit{width:74px;height:90px}
-  .monster-unit .m-body{font-size:36px;width:60px;height:64px;margin-left:-30px}
-  .monster-unit.front{width:78px;height:94px}
-  .monster-unit.back{width:64px;height:78px;transform:scale(.82)}
-  .monster-unit.back .m-body{font-size:30px}
-  .dmg-float{font-size:14px}
-  .dmg-float.crit{font-size:20px}
+  .stage{height:340px}
+  .hero-wrap{left:3%;bottom:22%;transform:scale(.74);transform-origin:bottom left}
+  .monster-unit{width:78px;height:94px}
+  .monster-unit .m-body{font-size:38px;width:64px;height:68px;margin-left:-32px}
+  .monster-unit.front{width:82px;height:98px}
+  .monster-unit.back{width:66px;height:80px;transform:scale(.84)}
+  .monster-unit.back .m-body{font-size:32px}
+  .dmg-float{font-size:15px}
+  .dmg-float.crit{font-size:21px}
   .stage-hud{flex-direction:column;align-items:stretch;gap:8px;padding:8px}
-  .hud-log{width:100%;height:76px}
+  .hud-log{width:100%;height:78px}
   .hud-skills{justify-content:flex-end}
-  .skill-slot{width:52px;height:62px}
+  .skill-slot{width:54px;height:64px}
 }
 </style>
 </head>
 <body>
 <div class="shell">
-  <!-- 頂部：左上狀態框＋右上功能列（第一張圖配置） -->
   <div class="topbar">
     <div class="topbar-left">
       <div class="status-box">
@@ -453,7 +506,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- 中央水墨戰鬥舞台 -->
   <div class="stage-wrap">
     <div class="stage" id="stage">
       <div class="stage-bg"></div>
@@ -461,7 +513,9 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="palace"></div>
       <div class="blossom"></div>
       <div class="bridge"></div>
+      <div class="waterfall"></div>
       <div class="bamboo"><i></i><i></i><i></i><i></i></div>
+      <div class="stone-rail"></div>
       <div class="ground"></div>
 
       <div class="hero-wrap" id="heroWrap">
@@ -469,6 +523,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
         <div class="hero-body">
           <div class="hero-figure">
             <div class="hero-bun"></div>
+            <div class="hero-crown"></div>
             <div class="hero-head">
               <div class="hero-hair"></div>
               <div class="hero-brow left"></div>
@@ -483,6 +538,7 @@ button:disabled{opacity:.4;cursor:not-allowed}
             <div class="hero-sleeve right"></div>
             <div class="hero-sash"></div>
             <div class="hero-boots"></div>
+            <div class="hero-hand-sword"><div class="hilt"></div><div class="blade"></div></div>
           </div>
         </div>
         <div class="flying-sword"><div class="hilt"></div><div class="guard"></div><div class="blade"></div></div>
@@ -491,7 +547,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
       <div class="monster-layer" id="monsterLayer"></div>
       <div class="stage-empty" id="stageEmpty">山谷目前沒有妖物在場</div>
 
-      <!-- 舞台底部 HUD：左下戰鬥紀錄＋右下技能格 -->
       <div class="stage-hud">
         <div class="hud-log" id="log"></div>
         <div class="hud-skills">
@@ -504,7 +559,6 @@ button:disabled{opacity:.4;cursor:not-allowed}
     </div>
   </div>
 
-  <!-- 工具列（保留開始掛機／存檔／重置） -->
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
     <button id="toggleBtn" class="primary">▶ 開始掛機</button>
     <button id="saveBtn" class="subtle">立即存檔</button>
@@ -513,11 +567,10 @@ button:disabled{opacity:.4;cursor:not-allowed}
   </div>
 
   <div class="sub" style="text-align:center;margin-top:14px">
-    V0.1.6 介面採第一張圖配置（左上境界／生命、右上功能列、左下戰鬥紀錄、右下技能區）；畫風走向第二張圖的青藍雲海仙山。可於 JavaScript 最上方 IMAGE_CONFIG 替換去背素材。數值與本機存檔沿用 V0.1.5。
+    V0.1.7 改採第二張圖的青藍雲海仙山、宮殿瀑布、櫻花石欄杆與草地平台畫風；HUD 仍維持第一張圖配置。若要有完全一致的二次元立繪，請將第二張圖風格去背素材填入 JavaScript 最上方 IMAGE_CONFIG。
   </div>
 </div>
 
-<!-- 功能彈窗 -->
 <div class="ui-modal-back" id="uiModalBack" aria-hidden="true">
   <section class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="uiModalTitle">
     <div class="ui-modal-head">
@@ -611,15 +664,14 @@ button:disabled{opacity:.4;cursor:not-allowed}
 
 /* ============================================================
    IMAGE_CONFIG：圖片預留接口
-   未來若要替換成第二張圖風格的高清去背圖片，只需修改此區路徑。
-   留空字串代表使用目前的 CSS 水墨造型。
+   欲完全呈現第二張圖風格，請填入去背素材路徑。
    ============================================================ */
 const IMAGE_CONFIG = {
-  heroImg: '',        // 劍修去背圖路徑
-  backgroundImg: '',  // 青藍雲海仙山背景路徑
-  wolf: '',           // 青木狼圖片路徑
-  ape: '',            // 山魈圖片路徑
-  rock: ''            // 岩甲妖圖片路徑
+  heroImg: '',
+  backgroundImg: '',
+  wolf: '',
+  ape: '',
+  rock: ''
 };
 
 const SAVE_KEY='jiuxiao_v01_proto_save';
@@ -701,7 +753,7 @@ function spawnInSlot(slot,index){
   slot.monster=monster;
   slot.countdown=0;
   log(`${d.name} 出現在第 ${index+1} 個空位。`);
-  renderStage(true);
+  renderStage();
 }
 function drops(m){
   const [lo,hi]=m.stone;s.stones+=int(lo,hi);
@@ -718,18 +770,17 @@ function killMonster(slot,m){
   slot.monster=null;
   slot.countdown=rand(3,4)/(s.encounterPct/100);
 }
+
 /* ===== 戰鬥舞台動畫 ===== */
 let stageEls=new Map();
-let stageTargetSeq=null;
 
 function stagePositions(){
-  // 前排 3 隻、後排 2 隻，避開左側劍修與右側邊緣
   return [
-    {left:'44%',bottom:'9%',cls:'front'},
-    {left:'60%',bottom:'7%',cls:'front'},
-    {left:'76%',bottom:'10%',cls:'front'},
-    {left:'52%',bottom:'27%',cls:'back'},
-    {left:'69%',bottom:'28%',cls:'back'}
+    {left:'43%',bottom:'9%',cls:'front'},
+    {left:'59%',bottom:'7%',cls:'front'},
+    {left:'75%',bottom:'10%',cls:'front'},
+    {left:'51%',bottom:'27%',cls:'back'},
+    {left:'68%',bottom:'28%',cls:'back'}
   ];
 }
 function buildMonsterEl(m,pos){
@@ -741,7 +792,7 @@ function buildMonsterEl(m,pos){
   el.style.bottom=pos.bottom;
   const imgPath=IMAGE_CONFIG[m.id]||'';
   const bodyHtml=imgPath
-    ?`<img src="${imgPath}" alt="${m.name}" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">`
+    ?`<img src="${imgPath}" alt="${m.name}">`
     :`${m.icon}`;
   el.innerHTML=`
     <div class="m-shadow"></div>
@@ -757,7 +808,6 @@ function renderStage(){
   if(!layer||!empty)return;
   const active=s.slots.filter(slot=>slot.monster).map(slot=>slot.monster).sort((a,b)=>a.seq-b.seq);
   const target=earliest();
-  stageTargetSeq=target?target.seq:null;
   empty.style.display=active.length===0?'block':'none';
 
   const activeSeq=new Set(active.map(m=>String(m.seq)));
@@ -862,7 +912,7 @@ function playMonsterDeath(m){
   setTimeout(()=>{el.remove();stageEls.delete(String(m.seq));},420);
 }
 
-/* ===== 攻擊與戰鬥流程（保留原數值邏輯） ===== */
+/* ===== 攻擊與戰鬥流程 ===== */
 function attack(){
   const m=earliest();
   if(!m)return;
@@ -1101,7 +1151,6 @@ $('healSkill').addEventListener('click',()=>{
   render();
 });
 
-/* ===== 功能面板 ===== */
 function activateUiPanel(name){
   const labels={inventory:'背包',ability:'角色能力',equipment:'裝備'};
   document.querySelectorAll('.ui-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
@@ -1126,7 +1175,6 @@ $('skillBtn').addEventListener('click',()=>log('技能系統於後續版本開�
 $('shopBtn').addEventListener('click',()=>log('商城系統於後續版本開放。'));
 $('settingBtn').addEventListener('click',()=>openUiPanel('ability'));
 
-/* ===== 圖片預留接口套用 ===== */
 function applyImageConfig(){
   if(IMAGE_CONFIG.backgroundImg){
     const bg=document.querySelector('.stage-bg');
@@ -1145,7 +1193,6 @@ function applyImageConfig(){
 }
 applyImageConfig();
 
-/* ===== 主循環 ===== */
 setInterval(()=>{
   const now=performance.now();
   let dt=Math.min(.2,(now-lastTick)/1000);
