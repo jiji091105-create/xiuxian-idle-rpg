@@ -1,250 +1,625 @@
-<!doctype html> 
+<!doctype html>
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>網頁放置修仙 RPG｜V0.1.5 水墨戰鬥舞台</title>
+<title>九霄問道｜V0.1.6 水墨仙俠戰鬥介面</title>
 <style>
-:root{--bg:#0c1314;--panel:#142120;--panel2:#192b28;--line:#2d4740;--text:#e6eee8;--muted:#9eb4aa;--jade:#82c8a7;--gold:#e5c47b;--red:#df8e83;--blue:#88b7d4;--shadow:0 12px 32px rgba(0,0,0,.28)}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#20352d 0%,transparent 36%),linear-gradient(150deg,#0b1213,#101b1a 58%,#111816);color:var(--text);font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;min-height:100vh}
-button,select,input{font:inherit}button{cursor:pointer;border:1px solid var(--line);color:var(--text);background:#20342e;border-radius:10px;padding:9px 13px;transition:.15s}button:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:linear-gradient(135deg,#2f7557,#24523f);border-color:#4a9472}.gold{background:linear-gradient(135deg,#7e6637,#544523);border-color:#a68a50}.danger{background:#572f2b;border-color:#885047}.subtle{background:#172622}
-header{max-width:1440px;margin:auto;padding:22px 24px 14px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{display:flex;gap:14px;align-items:center}.mark{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#94d5b3,#386c52);display:grid;place-items:center;color:#102019;font-size:25px;box-shadow:var(--shadow)}h1{font-size:21px;margin:0;letter-spacing:.04em}.subtitle{color:var(--muted);font-size:12px;margin-top:3px}.version{color:var(--gold);border:1px solid #6a5938;background:#2a261a;padding:5px 9px;border-radius:20px;font-size:11px;white-space:nowrap}
-main{max-width:1440px;margin:auto;padding:8px 24px 30px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px}.status{margin-left:auto;color:var(--muted);font-size:12px}.layout{display:block}.panel{background:linear-gradient(180deg,rgba(25,43,39,.97),rgba(18,32,29,.97));border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow);min-width:0}.panel h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between}.panel h2 small{font-size:11px;color:var(--muted);font-weight:400}.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}.statbox{background:#10201c;border:1px solid #294239;border-radius:13px;padding:13px}.statbox .label{font-size:11px;color:var(--muted)}.statbox .value{font-size:23px;font-weight:750;margin-top:1px}.statbox .sub{font-size:11px;color:var(--muted)}.bar{height:8px;background:#263a33;border-radius:99px;overflow:hidden;margin-top:8px}.bar>i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5da67c,#a9d5a8);width:50%}.bar.hp>i{background:linear-gradient(90deg,#a74c46,#df9a7c)}.bar.exp>i{background:linear-gradient(90deg,#9275bd,#d2a6e4)}
-.realm-card{display:flex;flex-direction:column}.realm-breakrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;margin-top:11px;padding-top:10px;border-top:1px solid #294239}.realm-break-info{min-width:0}.realm-break-info .label{margin-bottom:3px}.realm-break-info .breakdesc{font-size:11px;color:#c1d2c8}.realm-break-info .sub{font-size:10px;line-height:1.4;margin-top:3px}.realm-breakrow button{min-width:76px;padding:9px 13px}.realm-breakrow button:disabled{opacity:.45}.quick-tile small{white-space:nowrap}@media(max-width:420px){.quick-tile{grid-template-columns:24px 1fr;padding:7px 8px;column-gap:5px}.quick-tile .quick-icon{font-size:19px}.quick-tile span:not(.quick-icon){font-size:12px}.quick-tile small{font-size:9px}}
-.mapbanner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid #3b5b4b;border-radius:13px;background:linear-gradient(110deg,rgba(49,93,68,.35),rgba(25,49,41,.28)),repeating-linear-gradient(125deg,transparent,transparent 16px,rgba(255,255,255,.015) 17px,transparent 31px);margin-bottom:13px}.mapname{font-weight:700}.mapdesc{color:var(--muted);font-size:11px}.pills{display:flex;gap:6px;flex-wrap:wrap}.pill{font-size:10px;padding:4px 7px;border:1px solid #456052;border-radius:30px;color:#c4d9ca;background:#193026;white-space:nowrap}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;min-height:72px}.slot{min-height:106px;border:1px solid #2d4940;background:#10201c;border-radius:12px;padding:9px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}.slot.active{border-color:#9b7650;background:linear-gradient(160deg,#302a1b,#17251f)}.slot .n{display:none;font-size:10px;color:var(--muted)}.monstername{font-weight:700;font-size:12px}.monstericon{font-size:24px;margin:3px 0}.slot .hptext{font-size:10px;color:#c9d7cf}.slot .tinybar{height:5px;background:#324239;border-radius:8px;overflow:hidden;margin-top:4px}.slot .tinybar i{display:block;height:100%;background:#d47b6d}.targetflag{font-size:9px;color:#f1cf87;border:1px solid #78613c;padding:2px 5px;border-radius:20px;position:absolute;right:7px;top:7px}.empty-encounter{min-height:72px;display:flex;align-items:center;justify-content:center;border:1px dashed #3c574b;border-radius:12px;color:var(--muted);font-size:12px;background:rgba(13,28,23,.38)}.focus{margin-top:12px;padding:12px;background:#192d26;border:1px solid #41624e;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:10px}.focus strong{color:var(--gold)}.focus .sub{font-size:11px;color:var(--muted)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.setting{background:#10201c;border:1px solid #2b443b;border-radius:12px;padding:12px}.setting label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}.setting input[type=range]{width:100%;accent-color:#81c5a0}.setting select{width:100%;background:#0e1b18;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}.setting .hint{font-size:10px;color:var(--muted);margin-top:6px}
-.rightcol{display:grid;gap:14px;align-content:start}.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.metric{padding:10px;background:#10201c;border:1px solid #2b443b;border-radius:11px}.metric .k{font-size:10px;color:var(--muted)}.metric .v{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}.metric .desc{font-size:10px;color:var(--muted)}.enhancebox{padding:12px;border-radius:12px;border:1px solid #51472e;background:linear-gradient(145deg,#2d2a1c,#17241e)}.weaponrow{display:flex;justify-content:space-between;align-items:center;gap:8px}.weaponname{font-weight:700}.level{font-size:19px;color:var(--gold);font-weight:800}.enhanceactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.enhanceactions button{font-size:12px;padding:9px 5px}.cost{font-size:10px;color:var(--muted);margin-top:8px}.items{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}.item{display:flex;align-items:center;justify-content:space-between;background:#10201c;border:1px solid #2a4138;border-radius:9px;padding:8px 9px;font-size:11px}.item b{font-size:13px;color:#e6d39a}.breakrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.breakdesc{font-size:11px;color:var(--muted);margin:7px 0}.log{height:185px;overflow:auto;display:flex;flex-direction:column-reverse;gap:5px;padding:2px}.logline{font-size:11px;color:#c2d1c8;border-left:2px solid #42694f;padding:3px 8px;background:rgba(13,28,23,.6);border-radius:0 6px 6px 0}.logline .time{color:#789688;margin-right:7px}.logline.good{border-color:#a6c879}.logline.bad{border-color:#bd6f67}.footer-note{color:#839b8f;font-size:10px;text-align:center;margin-top:18px}.tag-warn{color:#edc77e}.tag-ok{color:#9bd0ab}.dead{color:#f19b8f;font-weight:700}.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:9}.modal{max-width:420px;width:100%;padding:18px;background:#172722;border:1px solid #63826f;border-radius:16px;box-shadow:0 20px 50px #0008}.modal h3{margin:0 0 8px}.modal p{font-size:12px;color:var(--muted)}
+:root{
+  --bg:#0b1418;--panel:#142122;--panel2:#192b28;--line:#2d4740;--text:#e6eee8;--muted:#9eb4aa;
+  --jade:#82c8a7;--gold:#e5c47b;--red:#df8e83;--blue:#88b7d4;--shadow:0 12px 32px rgba(0,0,0,.35);
+  --ink:#0d1a17;--cyan:#8ff0d0;--gold2:#f6d58b;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:radial-gradient(ellipse at 20% 0%,#1b302d 0%,transparent 38%),linear-gradient(150deg,#081013,#0d1918 55%,#0b1312);
+  color:var(--text);
+  font:14px/1.5 system-ui,-apple-system,"Segoe UI","Microsoft JhengHei",sans-serif;
+  min-height:100vh;
+}
+button,select,input{font:inherit}
+button{
+  cursor:pointer;border:1px solid var(--line);color:var(--text);background:#20342e;
+  border-radius:10px;padding:8px 12px;transition:.15s;
+}
+button:hover:not(:disabled){filter:brightness(1.18);transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed}
+.primary{background:linear-gradient(135deg,#2f7557,#24523f);border-color:#4a9472}
+.gold{background:linear-gradient(135deg,#7e6637,#544523);border-color:#a68a50}
+.danger{background:#572f2b;border-color:#885047}
+.subtle{background:#172622}
 
-.quickaccess{margin:0 0 12px;padding:8px 10px}.quickaccess-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}.quickaccess-heading b{font-size:13px}.quickaccess-heading small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.quickaccess-tip{font-size:10px;color:var(--jade);border:1px solid #426653;border-radius:30px;padding:4px 8px}.quickaccess-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:7px}.quick-tile{min-height:42px;display:flex;align-items:center;justify-content:flex-start;gap:8px;text-align:left;padding:7px 10px;background:#10201c;border-color:#345347}.quick-tile .quick-icon{font-size:18px}.quick-tile span:not(.quick-icon){font-weight:700;font-size:12px}.quick-tile small{display:none;color:var(--muted);font-size:10px}.battle-panel{margin-bottom:14px}
-.ui-modal-back{position:fixed;inset:0;background:rgba(2,8,7,.76);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:12}.ui-modal-back.open{display:flex}.ui-modal{width:min(760px,96vw);max-height:min(86vh,900px);overflow:hidden;background:linear-gradient(180deg,#1b302a,#12221e);border:1px solid #527461;border-radius:18px;box-shadow:0 24px 70px #000b;display:flex;flex-direction:column}.ui-modal-head{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 10px}.ui-modal-kicker{font-size:10px;color:var(--jade);letter-spacing:.12em}.ui-modal-head h2{margin:2px 0 0;font-size:20px}.close-modal{width:36px;height:36px;padding:0;border-radius:10px;background:#20372f;font-size:16px}.ui-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:0 18px 12px;border-bottom:1px solid #345247}.ui-tab{padding:9px 6px;font-size:12px;background:#14251f;color:#b9cfc1}.ui-tab.active{background:linear-gradient(135deg,#2f7557,#24523f);border-color:#70a989;color:#f0fff4}.ui-modal-content{padding:14px 18px 18px;overflow:auto}.ui-pane{display:none}.ui-pane.active{display:block}.ui-pane .panel{box-shadow:none;background:rgba(13,28,23,.5)}.ui-pane .two{margin-top:12px}.ui-pane .setting{min-width:0}
-@media(max-width:620px){.quickaccess-buttons{grid-template-columns:repeat(3,minmax(0,1fr))}.quick-tile{min-height:42px}.ui-modal-back{padding:8px}.ui-modal{width:100%;max-height:92vh}.ui-modal-head{padding:13px 13px 9px}.ui-tabs{padding:0 12px 10px;gap:5px}.ui-tab{font-size:11px;padding:8px 3px}.ui-modal-content{padding:10px 11px 14px}}
+/* ===== 整體版面：與第一張圖一致的上下對齊結構 ===== */
+.shell{max-width:1180px;margin:0 auto;padding:14px 14px 26px}
+.topbar{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:10px;
+}
+.topbar-left{min-width:240px;flex:0 0 320px}
+.topbar-right{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
-@media(max-width:960px){.layout{grid-template-columns:1fr}.rightcol{grid-template-columns:1fr 1fr}.rightcol .panel:last-child{grid-column:1/-1}}
-@media(max-width:620px){header{padding:17px 14px 10px}main{padding:7px 12px 24px}.rightcol{grid-template-columns:1fr}.rightcol .panel:last-child{grid-column:auto}.slots{grid-template-columns:repeat(2,minmax(0,1fr))}.slot{min-height:100px}.hero{grid-template-columns:1fr 1fr}.status{width:100%;margin-left:0}.two{grid-template-columns:1fr}.brand h1{font-size:17px}}
+/* 左上角雙條狀態框 */
+.status-box{
+  background:linear-gradient(180deg,rgba(19,33,33,.94),rgba(11,21,22,.94));
+  border:1px solid #38524c;border-radius:12px;padding:10px 12px;
+  box-shadow:var(--shadow);
+}
+.status-row{display:flex;align-items:center;gap:8px;font-size:12px;margin:4px 0}
+.status-row .k{color:#a9c3b7;white-space:nowrap;font-weight:700}
+.status-row .v{margin-left:auto;color:#eaf3ec;font-size:11px;white-space:nowrap}
+.mini-bar{height:8px;background:#253833;border-radius:99px;overflow:hidden;flex:1;min-width:70px;border:1px solid rgba(255,255,255,.06)}
+.mini-bar>i{display:block;height:100%;border-radius:99px;width:50%}
+.mini-bar.exp>i{background:linear-gradient(90deg,#b88b3c,#f0ce7e)}
+.mini-bar.hp>i{background:linear-gradient(90deg,#8e2e2e,#e2695c)}
+.breakline{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  margin-top:8px;padding-top:8px;border-top:1px solid rgba(120,170,145,.22);
+  font-size:10px;color:#9eb4aa;
+}
+.breakline button{padding:5px 9px;font-size:11px;border-radius:8px;min-width:64px}
 
-/* ===== V0.1.5 水墨戰鬥舞台 ===== */
-.battle-panel{position:relative;overflow:hidden}
-.stage{position:relative;width:100%;height:360px;border-radius:14px;overflow:hidden;border:1px solid #3b5b4b;background:#0d1a17;margin-bottom:12px;isolation:isolate}
-.stage-bg{position:absolute;inset:0;background-image:
-  radial-gradient(ellipse at 18% 82%,rgba(72,120,100,.35),transparent 55%),
-  radial-gradient(ellipse at 78% 78%,rgba(56,96,82,.30),transparent 52%),
-  linear-gradient(180deg,#bfd4c6 0%,#d9e6da 18%,#9fbfae 40%,#6f9484 62%,#3c5b4f 82%,#243b33 100%);
-  background-size:cover;background-position:center;z-index:0}
-.stage-bg::before{content:"";position:absolute;inset:0;background-image:
-  radial-gradient(circle at 12% 58%,rgba(58,96,78,.55) 0 6%,transparent 6.5%),
-  radial-gradient(circle at 22% 50%,rgba(58,96,78,.45) 0 8%,transparent 8.5%),
-  radial-gradient(circle at 32% 60%,rgba(58,96,78,.5) 0 5%,transparent 5.5%),
-  radial-gradient(circle at 70% 52%,rgba(58,96,78,.42) 0 7%,transparent 7.5%),
-  radial-gradient(circle at 82% 58%,rgba(58,96,78,.5) 0 9%,transparent 9.5%),
-  radial-gradient(circle at 90% 48%,rgba(58,96,78,.38) 0 5%,transparent 5.5%);
-  filter:blur(1px);opacity:.8;z-index:0}
-.stage-bg::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(180deg,transparent,rgba(16,30,26,.72));z-index:0}
-.stage-bamboo{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.55}
-.stage-bamboo i{position:absolute;bottom:0;width:6px;height:100%;background:linear-gradient(180deg,rgba(40,78,60,.05),rgba(30,62,48,.75));border-radius:3px;transform-origin:bottom center}
-.stage-bamboo i::before,.stage-bamboo i::after{content:"";position:absolute;left:50%;width:34px;height:8px;background:linear-gradient(90deg,rgba(44,86,64,.7),rgba(30,62,48,.1));border-radius:50%;transform:translateX(-50%)}
-.stage-bamboo i::before{top:18%}.stage-bamboo i::after{top:46%;width:28px}
-.stage-bamboo i:nth-child(1){left:6%;height:86%;transform:rotate(2deg)}
-.stage-bamboo i:nth-child(2){left:12%;height:72%;transform:rotate(-2deg);opacity:.7}
-.stage-bamboo i:nth-child(3){left:86%;height:80%;transform:rotate(-2deg)}
-.stage-bamboo i:nth-child(4){left:92%;height:68%;transform:rotate(2deg);opacity:.7}
-.stage-bamboo i:nth-child(5){left:72%;height:58%;transform:rotate(-1deg);opacity:.45}
+/* 右上功能列（第一張圖圖示按鈕） */
+.top-btn{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  width:64px;height:64px;padding:5px 4px;border-radius:12px;
+  background:linear-gradient(180deg,#1b3532,#122321);
+  border:1px solid #44665d;color:#dcebe2;font-size:11px;
+  box-shadow:0 6px 16px rgba(0,0,0,.3);
+}
+.top-btn .ico{
+  width:30px;height:30px;border-radius:9px;display:grid;place-items:center;
+  font-size:17px;background:radial-gradient(circle at 35% 30%,#3a7f68,#173a31);
+  border:1px solid rgba(160,220,195,.35);
+}
+.top-btn span{line-height:1.1}
 
-.stage-ground{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:1;background:linear-gradient(180deg,transparent,rgba(22,42,34,.35) 40%,rgba(16,30,26,.85));pointer-events:none}
+/* 舞台外框與底部 HUD 同一寬度 */
+.stage-wrap{
+  width:100%;position:relative;border-radius:16px;overflow:hidden;
+  border:1px solid #4a6a60;background:#0d1a17;
+  box-shadow:0 18px 48px rgba(0,0,0,.45);
+}
+.stage{position:relative;width:100%;height:430px;overflow:hidden;isolation:isolate}
 
-.hero-wrap{position:absolute;left:8%;bottom:12%;width:120px;height:190px;z-index:4;transform-origin:bottom center;animation:heroBreath 3.2s ease-in-out infinite}
+/* 第二張圖畫風：青藍雲海仙山 */
+.stage-bg{
+  position:absolute;inset:0;z-index:0;background-size:cover;background-position:center;
+  background-image:
+    radial-gradient(ellipse at 50% 18%,rgba(230,246,255,.55),transparent 45%),
+    radial-gradient(ellipse at 22% 34%,rgba(120,165,170,.42),transparent 52%),
+    radial-gradient(ellipse at 78% 30%,rgba(96,148,160,.40),transparent 50%),
+    linear-gradient(180deg,#8fc4dc 0%,#b8dce8 20%,#7ea9ad 42%,#4e7b74 64%,#2c4c44 82%,#1d342e 100%);
+}
+.stage-bg::before{
+  content:"";position:absolute;inset:0;
+  background-image:
+    radial-gradient(ellipse at 50% 46%,rgba(255,255,255,.45) 0 12%,transparent 40%),
+    radial-gradient(ellipse at 20% 50%,rgba(255,255,255,.30) 0 10%,transparent 34%),
+    radial-gradient(ellipse at 82% 48%,rgba(255,255,255,.32) 0 10%,transparent 34%);
+  filter:blur(2px);z-index:0;
+}
+.stage-bg::after{
+  content:"";position:absolute;left:0;right:0;bottom:0;height:44%;
+  background:linear-gradient(180deg,transparent,rgba(15,28,24,.62) 55%,rgba(10,20,18,.88));
+  z-index:0;
+}
+/* 遠山宮殿／瀑布層 */
+.far-mountains{
+  position:absolute;left:0;right:0;top:0;height:66%;z-index:1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 22%,rgba(70,96,96,.65) 0 16%,transparent 40%),
+    radial-gradient(ellipse at 32% 34%,rgba(54,86,84,.55) 0 14%,transparent 36%),
+    radial-gradient(ellipse at 70% 32%,rgba(54,86,84,.55) 0 14%,transparent 36%);
+  filter:blur(.6px);
+}
+.palace{
+  position:absolute;left:50%;top:8%;width:180px;height:94px;margin-left:-90px;z-index:2;
+  opacity:.92;pointer-events:none;
+}
+.palace::before{
+  content:"";position:absolute;left:22px;top:18px;width:136px;height:56px;
+  background:linear-gradient(180deg,rgba(228,236,230,.92),rgba(150,176,170,.78));
+  clip-path:polygon(50% 0,100% 34%,88% 34%,88% 100%,12% 100%,12% 34%,0 34%);
+  box-shadow:0 10px 24px rgba(0,0,0,.25);
+}
+.palace::after{
+  content:"";position:absolute;left:52px;top:34px;width:64px;height:38px;
+  background:repeating-linear-gradient(90deg,rgba(86,112,108,.75) 0 7px,rgba(226,236,230,.72) 7px 13px);
+  opacity:.8;
+}
+/* 櫻花樹與瀑布小景 */
+.blossom{
+  position:absolute;left:-10px;top:16%;width:150px;height:150px;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(circle at 38% 42%,rgba(255,190,205,.86) 0 12%,transparent 13%),
+    radial-gradient(circle at 54% 34%,rgba(255,175,196,.82) 0 14%,transparent 15%),
+    radial-gradient(circle at 66% 48%,rgba(255,200,212,.78) 0 12%,transparent 13%),
+    radial-gradient(circle at 44% 56%,rgba(250,165,190,.72) 0 14%,transparent 15%);
+  filter:blur(.5px);
+}
+.bridge{
+  position:absolute;right:14%;top:32%;width:150px;height:18px;z-index:2;pointer-events:none;
+  border-top:4px solid rgba(230,238,232,.65);border-radius:50%;
+  box-shadow:0 8px 16px rgba(0,0,0,.2);
+}
+.bamboo{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.45}
+.bamboo i{position:absolute;bottom:0;width:5px;height:100%;border-radius:3px;background:linear-gradient(180deg,rgba(40,78,60,.05),rgba(30,62,48,.75))}
+.bamboo i:nth-child(1){left:4%;height:86%;transform:rotate(2deg)}
+.bamboo i:nth-child(2){left:9%;height:72%;transform:rotate(-2deg);opacity:.65}
+.bamboo i:nth-child(3){left:91%;height:80%;transform:rotate(-2deg)}
+.bamboo i:nth-child(4){left:96%;height:66%;transform:rotate(2deg);opacity:.6}
+
+.ground{
+  position:absolute;left:0;right:0;bottom:0;height:27%;z-index:2;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 30% 0%,rgba(190,205,190,.28),transparent 60%),
+    linear-gradient(180deg,rgba(50,72,62,.15),rgba(20,36,30,.78) 45%,rgba(12,22,18,.92));
+}
+.ground::before{
+  content:"";position:absolute;left:0;right:0;top:10px;height:10px;
+  background:repeating-linear-gradient(90deg,rgba(210,220,205,.20) 0 28px,transparent 28px 56px);
+  opacity:.45;
+}
+
+/* 劍修（定點、呼吸律動） */
+.hero-wrap{
+  position:absolute;left:11%;bottom:12%;width:150px;height:210px;z-index:5;
+  transform-origin:bottom center;animation:heroBreath 3.2s ease-in-out infinite;
+}
 .hero-body{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
-.hero-figure{position:relative;width:76px;height:150px}
-.hero-head{position:absolute;left:50%;top:0;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e9d2,#d8c7a2 70%,#b99f76);box-shadow:0 0 0 2px rgba(120,150,130,.25)}
-.hero-hair{position:absolute;left:50%;top:-4px;width:38px;height:20px;margin-left:-19px;border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#2d3b34,#1a2520)}
-.hero-bun{position:absolute;left:50%;top:-12px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:#243029;border:2px solid #39483f}
-.hero-robe{position:absolute;left:50%;top:30px;width:64px;height:112px;margin-left:-32px;border-radius:26px 26px 18px 18px;background:linear-gradient(180deg,#e8f2ea 0%,#cfe3d6 40%,#9fc4b0 75%,#7aa892 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 6px 14px rgba(0,0,0,.25)}
-.hero-robe::before{content:"";position:absolute;left:50%;top:0;width:10px;height:100%;margin-left:-5px;background:linear-gradient(180deg,#7fb89c,#4e8570);opacity:.55}
-.hero-robe::after{content:"";position:absolute;left:50%;top:26px;width:26px;height:60px;margin-left:-13px;border-radius:12px;background:rgba(80,140,110,.25)}
-.hero-sleeve{position:absolute;top:44px;width:22px;height:62px;border-radius:14px;background:linear-gradient(180deg,#e8f2ea,#b9d6c5);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
-.hero-sleeve.left{left:-8px;transform:rotate(6deg)}
-.hero-sleeve.right{right:-8px;transform:rotate(-8deg)}
-.hero-sash{position:absolute;left:50%;top:78px;width:58px;height:10px;margin-left:-29px;border-radius:6px;background:linear-gradient(90deg,#d9b76a,#8a6a33);box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.hero-boots{position:absolute;left:50%;bottom:0;width:44px;height:14px;margin-left:-22px;border-radius:0 0 10px 10px;background:linear-gradient(180deg,#3a4b42,#1c2823)}
-
-.flying-sword{position:absolute;right:-42px;top:38px;width:92px;height:12px;z-index:6;transform-origin:left center;animation:swordFloat 2.6s ease-in-out infinite;filter:drop-shadow(0 0 10px rgba(120,220,190,.85))}
-.flying-sword .blade{position:absolute;left:0;top:50%;width:70px;height:5px;margin-top:-2.5px;border-radius:3px;background:linear-gradient(90deg,#d9fff2,#7fe0c2 45%,#3d9d84);box-shadow:0 0 12px rgba(120,230,200,.9)}
-.flying-sword .blade::after{content:"";position:absolute;right:-10px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:radial-gradient(circle,rgba(200,255,240,.95),rgba(90,200,170,.3) 60%,transparent 70%)}
+.hero-figure{position:relative;width:96px;height:168px}
+/* 頭 */
+.hero-head{
+  position:absolute;left:50%;top:0;width:38px;height:38px;margin-left:-19px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f5ead4,#d8c39e 68%,#b7986f);
+  box-shadow:0 0 0 2px rgba(120,150,130,.25),0 4px 10px rgba(0,0,0,.25);
+}
+.hero-hair{
+  position:absolute;left:50%;top:-4px;width:44px;height:24px;margin-left:-22px;
+  border-radius:50% 50% 40% 40%;background:linear-gradient(180deg,#2d3b34,#18231f);
+}
+.hero-bun{
+  position:absolute;left:50%;top:-14px;width:18px;height:18px;margin-left:-9px;border-radius:50%;
+  background:#243029;border:2px solid #39483f;
+}
+/* 五官（面朝右側怪物） */
+.hero-brow{position:absolute;top:12px;width:11px;height:2.2px;border-radius:2px;background:#26362f}
+.hero-brow.left{left:6px;transform:rotate(-8deg)}
+.hero-brow.right{left:20px;transform:rotate(8deg)}
+.hero-eye{position:absolute;top:16px;width:5px;height:5px;border-radius:50%;background:#1c2a24;box-shadow:0 0 0 1px rgba(230,240,232,.35)}
+.hero-eye.left{left:9px}.hero-eye.right{left:22px}
+.hero-eye::after{content:"";position:absolute;left:1.5px;top:1px;width:1.6px;height:1.6px;border-radius:50%;background:#f4fbf6}
+.hero-nose{position:absolute;left:25px;top:20px;width:3px;height:6px;border-radius:2px;background:rgba(160,120,90,.5);transform:rotate(8deg)}
+.hero-mouth{position:absolute;left:16px;top:28px;width:10px;height:2px;border-radius:2px;background:rgba(150,90,80,.72)}
+/* 道袍 */
+.hero-robe{
+  position:absolute;left:50%;top:32px;width:76px;height:124px;margin-left:-38px;
+  border-radius:28px 28px 20px 20px;
+  background:linear-gradient(180deg,#eef6f0 0%,#d4e7dc 38%,#9fc4b0 74%,#6f9d88 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 8px 18px rgba(0,0,0,.28);
+}
+.hero-robe::before{
+  content:"";position:absolute;left:50%;top:0;width:11px;height:100%;margin-left:-5.5px;
+  background:linear-gradient(180deg,#7fb89c,#4e8570);opacity:.55;
+}
+.hero-robe::after{
+  content:"";position:absolute;left:50%;top:26px;width:30px;height:68px;margin-left:-15px;
+  border-radius:14px;background:rgba(80,140,110,.22);
+}
+.hero-sleeve{
+  position:absolute;top:46px;width:24px;height:68px;border-radius:15px;
+  background:linear-gradient(180deg,#eef6f0,#b9d6c5);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);
+}
+.hero-sleeve.left{left:-10px;transform:rotate(6deg)}
+.hero-sleeve.right{right:-10px;transform:rotate(-8deg)}
+.hero-sash{
+  position:absolute;left:50%;top:84px;width:68px;height:11px;margin-left:-34px;border-radius:6px;
+  background:linear-gradient(90deg,#d9b76a,#8a6a33);box-shadow:0 2px 6px rgba(0,0,0,.3);
+}
+.hero-boots{
+  position:absolute;left:50%;bottom:0;width:48px;height:15px;margin-left:-24px;
+  border-radius:0 0 10px 10px;background:linear-gradient(180deg,#3a4b42,#1c2823);
+}
+/* 飛劍：腰際／胸前高度，懸浮朝右 */
+.flying-sword{
+  position:absolute;left:78px;top:82px;width:96px;height:13px;z-index:8;
+  transform-origin:left center;animation:swordFloat 2.6s ease-in-out infinite;
+  filter:drop-shadow(0 0 11px rgba(120,220,190,.9));
+}
+.flying-sword .blade{
+  position:absolute;left:0;top:50%;width:74px;height:5px;margin-top:-2.5px;border-radius:3px;
+  background:linear-gradient(90deg,#d9fff2,#7fe0c2 45%,#3d9d84);
+  box-shadow:0 0 12px rgba(120,230,200,.9);
+}
+.flying-sword .blade::after{
+  content:"";position:absolute;right:-10px;top:50%;width:15px;height:15px;margin-top:-7.5px;border-radius:50%;
+  background:radial-gradient(circle,rgba(200,255,240,.95),rgba(90,200,170,.3) 60%,transparent 70%);
+}
 .flying-sword .hilt{position:absolute;left:-10px;top:50%;width:14px;height:8px;margin-top:-4px;border-radius:3px;background:linear-gradient(180deg,#e5c47b,#7e6637)}
-.flying-sword .guard{position:absolute;left:2px;top:50%;width:4px;height:16px;margin-top:-8px;border-radius:2px;background:#b98f4a}
-
-.hero-aura{position:absolute;left:50%;bottom:-6px;width:130px;height:26px;margin-left:-65px;border-radius:50%;background:radial-gradient(ellipse,rgba(130,220,190,.35),transparent 70%);filter:blur(2px);z-index:2;animation:auraPulse 3.2s ease-in-out infinite}
+.flying-sword .guard{position:absolute;left:2px;top:50%;width:4px;height:17px;margin-top:-8.5px;border-radius:2px;background:#b98f4a}
+.hero-aura{
+  position:absolute;left:50%;bottom:-6px;width:150px;height:28px;margin-left:-75px;border-radius:50%;
+  background:radial-gradient(ellipse,rgba(130,220,190,.35),transparent 70%);
+  filter:blur(2px);z-index:3;animation:auraPulse 3.2s ease-in-out infinite;
+}
 @keyframes heroBreath{0%,100%{transform:scaleY(1) translateY(0)}50%{transform:scaleY(1.035) translateY(-3px)}}
-@keyframes swordFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes swordFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-7px) rotate(2deg)}}
 @keyframes auraPulse{0%,100%{opacity:.6;transform:scaleX(1)}50%{opacity:1;transform:scaleX(1.08)}}
-
 .hero-wrap.attack .hero-figure{animation:heroLunge .38s ease-out}
 .hero-wrap.attack .flying-sword{animation:swordStrike .38s ease-out}
 @keyframes heroLunge{0%{transform:translateX(0) rotate(0)}35%{transform:translateX(34px) rotate(-6deg)}60%{transform:translateX(52px) rotate(-10deg)}100%{transform:translateX(0) rotate(0)}}
 @keyframes swordStrike{0%{transform:translate(0,0) rotate(-4deg)}35%{transform:translate(30px,-14px) rotate(18deg) scale(1.08)}60%{transform:translate(58px,-4px) rotate(34deg) scale(1.12)}100%{transform:translate(0,0) rotate(-4deg) scale(1)}}
 
-.monster-layer{position:absolute;inset:0;z-index:5;pointer-events:none}
-.monster-unit{position:absolute;bottom:10%;width:96px;height:118px;transform-origin:bottom center;transition:transform .12s ease}
-.monster-unit .m-shadow{position:absolute;left:50%;bottom:-4px;width:70px;height:14px;margin-left:-35px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.45),transparent 70%)}
-.monster-unit .m-body{position:absolute;left:50%;bottom:6px;width:78px;height:92px;margin-left:-39px;display:flex;align-items:center;justify-content:center;font-size:52px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:filter .12s ease}
-.monster-unit .m-name{position:absolute;left:50%;top:-6px;transform:translateX(-50%);font-size:10px;color:#e9f3ec;background:rgba(12,26,22,.72);border:1px solid rgba(120,170,145,.4);padding:1px 6px;border-radius:20px;white-space:nowrap}
-.monster-unit .m-hpbar{position:absolute;left:50%;bottom:-2px;width:70px;height:5px;margin-left:-35px;border-radius:4px;background:rgba(20,35,30,.85);overflow:hidden;border:1px solid rgba(120,170,145,.35)}
-.monster-unit .m-hpbar i{display:block;height:100%;background:linear-gradient(90deg,#d47b6d,#f0b08a);width:100%}
-.monster-unit .m-focus{position:absolute;left:50%;bottom:-26px;transform:translateX(-50%);font-size:9px;color:#f1cf87;border:1px solid #78613c;background:rgba(40,32,18,.85);padding:1px 6px;border-radius:20px;white-space:nowrap;box-shadow:0 0 10px rgba(229,196,123,.55)}
-.monster-unit .m-ring{position:absolute;left:50%;bottom:-14px;width:86px;height:22px;margin-left:-43px;border-radius:50%;border:2px solid rgba(229,196,123,.9);box-shadow:0 0 14px rgba(229,196,123,.75),inset 0 0 10px rgba(229,196,123,.35);animation:focusRing 1.6s ease-in-out infinite}
+/* 怪物站位 */
+.monster-layer{position:absolute;inset:0;z-index:6;pointer-events:none}
+.monster-unit{position:absolute;bottom:10%;width:112px;height:128px;transform-origin:bottom center;transition:transform .12s ease}
+.monster-unit .m-shadow{position:absolute;left:50%;bottom:-4px;width:82px;height:15px;margin-left:-41px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.48),transparent 70%)}
+.monster-unit .m-body{
+  position:absolute;left:50%;bottom:6px;width:92px;height:100px;margin-left:-46px;
+  display:flex;align-items:center;justify-content:center;font-size:56px;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));transition:filter .12s ease;
+}
+.monster-unit .m-name{
+  position:absolute;left:50%;top:-8px;transform:translateX(-50%);font-size:10px;color:#e9f3ec;
+  background:rgba(12,26,22,.72);border:1px solid rgba(120,170,145,.4);padding:1px 6px;border-radius:20px;white-space:nowrap;
+}
+.monster-unit .m-hpbar{
+  position:absolute;left:50%;bottom:-2px;width:78px;height:5px;margin-left:-39px;border-radius:4px;
+  background:rgba(20,35,30,.85);overflow:hidden;border:1px solid rgba(120,170,145,.35);
+}
+.monster-unit .m-hpbar i{display:block;height:100%;background:linear-gradient(90deg,#c9473f,#f0b08a);width:100%}
+.monster-unit .m-focus{
+  position:absolute;left:50%;bottom:-28px;transform:translateX(-50%);font-size:9px;color:#f1cf87;
+  border:1px solid #78613c;background:rgba(40,32,18,.85);padding:1px 6px;border-radius:20px;
+  white-space:nowrap;box-shadow:0 0 10px rgba(229,196,123,.55);
+}
+.monster-unit .m-ring{
+  position:absolute;left:50%;bottom:-14px;width:94px;height:24px;margin-left:-47px;border-radius:50%;
+  border:2px solid rgba(229,196,123,.9);
+  box-shadow:0 0 14px rgba(229,196,123,.75),inset 0 0 10px rgba(229,196,123,.35);
+  animation:focusRing 1.6s ease-in-out infinite;
+}
 @keyframes focusRing{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-.monster-unit.front{width:100px;height:124px}
-.monster-unit.back{width:82px;height:100px;opacity:.92;transform:scale(.88)}
-.monster-unit.back .m-body{font-size:42px}
+.monster-unit.front{width:116px;height:132px}
+.monster-unit.back{width:94px;height:108px;opacity:.92;transform:scale(.88)}
+.monster-unit.back .m-body{font-size:46px}
 .monster-unit.hit .m-body{animation:monsterShake .26s ease-out;filter:brightness(2.6) drop-shadow(0 0 12px rgba(255,255,255,.9))}
 @keyframes monsterShake{0%{transform:translate(0,0) scale(1)}20%{transform:translate(-7px,2px) scale(1.05)}40%{transform:translate(7px,-2px) scale(.98)}60%{transform:translate(-5px,1px) scale(1.03)}80%{transform:translate(4px,0) scale(1)}100%{transform:translate(0,0) scale(1)}}
 .monster-unit.dying{animation:monsterDie .42s ease-in forwards}
 @keyframes monsterDie{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6) translateY(-16px)}}
 
-.sword-qi{position:absolute;z-index:7;width:54px;height:18px;pointer-events:none;transform-origin:left center;filter:drop-shadow(0 0 8px rgba(130,230,200,.95))}
+/* 劍氣與傷害數字 */
+.sword-qi{position:absolute;z-index:9;width:58px;height:18px;pointer-events:none;transform-origin:left center;filter:drop-shadow(0 0 8px rgba(130,230,200,.95))}
 .sword-qi::before{content:"";position:absolute;left:0;top:50%;width:100%;height:4px;margin-top:-2px;border-radius:4px;background:linear-gradient(90deg,rgba(200,255,240,.1),#8ff0d0 40%,#e6fff8 85%,#fff)}
-.sword-qi::after{content:"";position:absolute;right:-8px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,245,.95),rgba(100,220,190,.4) 55%,transparent 72%)}
-
-.dmg-float{position:absolute;z-index:9;font-weight:800;font-size:17px;color:#ffffff;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 8px rgba(120,230,200,.55);pointer-events:none;animation:dmgFloat .85s ease-out forwards;white-space:nowrap;letter-spacing:.02em}
-.dmg-float.crit{font-size:26px;color:#ffe27a;text-shadow:0 0 10px rgba(255,120,80,.9),0 2px 6px rgba(0,0,0,.9),0 0 18px rgba(255,180,90,.75)}
+.sword-qi::after{content:"";position:absolute;right:-8px;top:50%;width:21px;height:21px;margin-top:-10.5px;border-radius:50%;background:radial-gradient(circle,rgba(220,255,245,.95),rgba(100,220,190,.4) 55%,transparent 72%)}
+.dmg-float{position:absolute;z-index:10;font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.85),0 0 8px rgba(120,230,200,.55);pointer-events:none;animation:dmgFloat .85s ease-out forwards;white-space:nowrap}
+.dmg-float.crit{font-size:27px;color:#ffe27a;text-shadow:0 0 10px rgba(255,120,80,.9),0 2px 6px rgba(0,0,0,.9),0 0 18px rgba(255,180,90,.75)}
 @keyframes dmgFloat{0%{opacity:0;transform:translate(-50%,0) scale(.7)}18%{opacity:1;transform:translate(-50%,-18px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-68px) scale(.95)}}
-.stage-empty{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;font-size:12px;color:#c4d9ca;background:rgba(12,26,22,.72);border:1px dashed #3c574b;border-radius:12px;padding:10px 16px;white-space:nowrap;pointer-events:none}
-.stage-legend{position:absolute;left:10px;top:10px;z-index:8;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
-.stage-legend span{font-size:9px;color:#d6e6dc;background:rgba(12,26,22,.6);border:1px solid rgba(120,170,145,.35);padding:2px 7px;border-radius:20px;white-space:nowrap}
-@media(max-width:620px){.stage{height:300px}.hero-wrap{left:5%;bottom:10%;transform:scale(.84);transform-origin:bottom left}.monster-unit{width:78px;height:100px}.monster-unit .m-body{font-size:40px}.monster-unit.front{width:82px;height:104px}.monster-unit.back{width:66px;height:84px}.monster-unit.back .m-body{font-size:32px}.dmg-float{font-size:14px}.dmg-float.crit{font-size:20px}}
+.stage-empty{
+  position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:8;font-size:12px;color:#c4d9ca;
+  background:rgba(12,26,22,.72);border:1px dashed #3c574b;border-radius:12px;padding:10px 16px;white-space:nowrap;pointer-events:none;
+}
+
+/* 舞台底部 HUD：左下戰鬥紀錄＋右下技能格（第一張圖） */
+.stage-hud{
+  position:absolute;left:0;right:0;bottom:0;z-index:11;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:12px;
+  padding:12px 14px;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(5,12,10,.72));
+}
+.hud-log{
+  width:44%;max-width:470px;height:112px;overflow:auto;pointer-events:auto;
+  display:flex;flex-direction:column-reverse;gap:4px;padding:8px 10px;
+  background:linear-gradient(180deg,rgba(12,24,21,.82),rgba(8,16,14,.88));
+  border:1px solid rgba(130,175,150,.35);border-radius:12px;
+  box-shadow:0 8px 22px rgba(0,0,0,.35);
+}
+.logline{font-size:11px;color:#c9dbd0;border-left:2px solid #42694f;padding:2px 6px;background:rgba(13,28,23,.55);border-radius:0 6px 6px 0}
+.logline .time{color:#789688;margin-right:6px}
+.logline.good{border-color:#a6c879}
+.logline.bad{border-color:#bd6f67}
+
+.hud-skills{display:flex;gap:8px;pointer-events:auto;align-items:flex-end}
+.skill-slot{
+  width:62px;height:72px;border-radius:12px;padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(180deg,rgba(22,44,46,.92),rgba(10,22,22,.92));
+  border:1px solid rgba(130,190,175,.45);color:#d9ece2;font-size:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,.4);
+}
+.skill-slot .s-ico{
+  width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px;
+  background:radial-gradient(circle at 35% 30%,#4aa6d6,#163a52);
+  border:1px solid rgba(150,220,255,.45);box-shadow:0 0 12px rgba(90,190,255,.35);
+}
+.skill-slot.locked{opacity:.75}
+.skill-slot.locked .s-ico{background:radial-gradient(circle at 35% 30%,#4a5a5a,#1a2424);box-shadow:none}
+
+/* 功能面板彈窗（保留原本背包／能力／裝備，加上技能／商城／設定頁） */
+.ui-modal-back{position:fixed;inset:0;background:rgba(2,8,7,.78);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
+.ui-modal-back.open{display:flex}
+.ui-modal{width:min(780px,96vw);max-height:min(86vh,900px);overflow:hidden;background:linear-gradient(180deg,#1b302a,#12221e);border:1px solid #527461;border-radius:18px;box-shadow:0 24px 70px #000b;display:flex;flex-direction:column}
+.ui-modal-head{display:flex;align-items:center;justify-content:space-between;padding:15px 18px 10px}
+.ui-modal-kicker{font-size:10px;color:var(--jade);letter-spacing:.12em}
+.ui-modal-head h2{margin:2px 0 0;font-size:19px}
+.close-modal{width:36px;height:36px;padding:0;border-radius:10px;background:#20372f;font-size:16px}
+.ui-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:0 18px 12px;border-bottom:1px solid #345247}
+.ui-tab{padding:9px 6px;font-size:12px;background:#14251f;color:#b9cfc1}
+.ui-tab.active{background:linear-gradient(135deg,#2f7557,#24523f);border-color:#70a989;color:#f0fff4}
+.ui-modal-content{padding:14px 18px 18px;overflow:auto}
+.ui-pane{display:none}
+.ui-pane.active{display:block}
+.ui-pane .panel{box-shadow:none;background:rgba(13,28,23,.5)}
+.ui-pane .two{margin-top:12px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.setting{background:#10201c;border:1px solid #2b443b;border-radius:12px;padding:12px}
+.setting label{display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-bottom:8px}
+.setting input[type=range]{width:100%;accent-color:#81c5a0}
+.setting select{width:100%;background:#0e1b18;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
+.setting .hint{font-size:10px;color:var(--muted);margin-top:6px}
+.panel{background:linear-gradient(180deg,rgba(25,43,39,.97),rgba(18,32,29,.97));border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);min-width:0}
+.panel h2{font-size:14px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between}
+.panel h2 small{font-size:11px;color:var(--muted);font-weight:400}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.metric{padding:10px;background:#10201c;border:1px solid #2b443b;border-radius:11px}
+.metric .k{font-size:10px;color:var(--muted)}
+.metric .v{font-size:17px;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.metric .desc{font-size:10px;color:var(--muted)}
+.enhancebox{padding:12px;border-radius:12px;border:1px solid #51472e;background:linear-gradient(145deg,#2d2a1c,#17241e)}
+.weaponrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.weaponname{font-weight:700}
+.level{font-size:19px;color:var(--gold);font-weight:800}
+.enhanceactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.enhanceactions button{font-size:12px;padding:9px 5px}
+.cost{font-size:10px;color:var(--muted);margin-top:8px}
+.items{display:grid;grid-template-columns:repeat(2,1fr);gap:7px}
+.item{display:flex;align-items:center;justify-content:space-between;background:#10201c;border:1px solid #2a4138;border-radius:9px;padding:8px 9px;font-size:11px}
+.item b{font-size:13px;color:#e6d39a}
+.breakdesc{font-size:11px;color:var(--muted);margin:7px 0}
+.tag-warn{color:#edc77e}
+.tag-ok{color:#9bd0ab}
+.dead{color:#f19b8f;font-weight:700}
+.modalback{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:40}
+.modal{max-width:420px;width:100%;padding:18px;background:#172722;border:1px solid #63826f;border-radius:16px;box-shadow:0 20px 50px #0008}
+.modal h3{margin:0 0 8px}
+.modal p{font-size:12px;color:var(--muted)}
+.sub{font-size:11px;color:var(--muted)}
+
+/* 響應式：手機直螢幕舞台比例協調 */
+@media(max-width:900px){
+  .topbar{flex-direction:column;align-items:stretch}
+  .topbar-left{flex:1 1 auto;width:100%}
+  .topbar-right{justify-content:space-between}
+  .top-btn{width:calc((100% - 40px)/6);min-width:52px;height:58px}
+  .stage{height:360px}
+  .hero-wrap{left:6%;bottom:18%;transform:scale(.82);transform-origin:bottom left}
+  .monster-unit{width:88px;height:104px}
+  .monster-unit .m-body{font-size:44px;width:72px;height:78px;margin-left:-36px}
+  .monster-unit.front{width:92px;height:108px}
+  .monster-unit.back{width:76px;height:90px}
+  .monster-unit.back .m-body{font-size:36px}
+  .hud-log{width:52%;height:96px}
+  .skill-slot{width:56px;height:66px}
+}
+@media(max-width:620px){
+  .shell{padding:10px 8px 22px}
+  .stage{height:320px}
+  .hero-wrap{left:4%;bottom:22%;transform:scale(.72);transform-origin:bottom left}
+  .flying-sword{left:74px;top:80px}
+  .monster-unit{width:74px;height:90px}
+  .monster-unit .m-body{font-size:36px;width:60px;height:64px;margin-left:-30px}
+  .monster-unit.front{width:78px;height:94px}
+  .monster-unit.back{width:64px;height:78px;transform:scale(.82)}
+  .monster-unit.back .m-body{font-size:30px}
+  .dmg-float{font-size:14px}
+  .dmg-float.crit{font-size:20px}
+  .stage-hud{flex-direction:column;align-items:stretch;gap:8px;padding:8px}
+  .hud-log{width:100%;height:76px}
+  .hud-skills{justify-content:flex-end}
+  .skill-slot{width:52px;height:62px}
+}
 </style>
 </head>
 <body>
-<header>
-  <div class="brand"><div class="mark">☯</div><div><h1>九霄問道・核心戰鬥原型</h1><div class="subtitle">單機網頁放置修仙 RPG｜本地存檔測試版</div></div></div>
-  <div class="version">V0.1.5 INK BATTLE STAGE</div>
-</header>
-<main>
-  <div class="toolbar">
+<div class="shell">
+  <!-- 頂部：左上狀態框＋右上功能列（第一張圖配置） -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="status-box">
+        <div class="status-row">
+          <span class="k" id="realm">練氣 8 層</span>
+          <div class="mini-bar exp"><i id="expBar"></i></div>
+          <span class="v" id="expText">修為 45%</span>
+        </div>
+        <div class="status-row">
+          <span class="k">生命</span>
+          <div class="mini-bar hp"><i id="hpBar"></i></div>
+          <span class="v" id="hpText">78%</span>
+        </div>
+        <div class="breakline">
+          <span id="breakNeed">修為 0／120｜靈石需求 45</span>
+          <button id="breakBtn" class="primary" disabled>突破</button>
+        </div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button type="button" class="top-btn" data-open-panel="ability"><span class="ico">📊</span><span>能力</span></button>
+      <button type="button" class="top-btn" data-open-panel="inventory"><span class="ico">🎒</span><span>背包</span></button>
+      <button type="button" class="top-btn" data-open-panel="equipment"><span class="ico">⚔️</span><span>裝備</span></button>
+      <button type="button" class="top-btn" id="skillBtn"><span class="ico">🌀</span><span>技能</span></button>
+      <button type="button" class="top-btn" id="shopBtn"><span class="ico">🏪</span><span>商城</span></button>
+      <button type="button" class="top-btn" id="settingBtn"><span class="ico">⚙️</span><span>設定</span></button>
+    </div>
+  </div>
+
+  <!-- 中央水墨戰鬥舞台 -->
+  <div class="stage-wrap">
+    <div class="stage" id="stage">
+      <div class="stage-bg"></div>
+      <div class="far-mountains"></div>
+      <div class="palace"></div>
+      <div class="blossom"></div>
+      <div class="bridge"></div>
+      <div class="bamboo"><i></i><i></i><i></i><i></i></div>
+      <div class="ground"></div>
+
+      <div class="hero-wrap" id="heroWrap">
+        <div class="hero-aura"></div>
+        <div class="hero-body">
+          <div class="hero-figure">
+            <div class="hero-bun"></div>
+            <div class="hero-head">
+              <div class="hero-hair"></div>
+              <div class="hero-brow left"></div>
+              <div class="hero-brow right"></div>
+              <div class="hero-eye left"></div>
+              <div class="hero-eye right"></div>
+              <div class="hero-nose"></div>
+              <div class="hero-mouth"></div>
+            </div>
+            <div class="hero-robe"></div>
+            <div class="hero-sleeve left"></div>
+            <div class="hero-sleeve right"></div>
+            <div class="hero-sash"></div>
+            <div class="hero-boots"></div>
+          </div>
+        </div>
+        <div class="flying-sword"><div class="hilt"></div><div class="guard"></div><div class="blade"></div></div>
+      </div>
+
+      <div class="monster-layer" id="monsterLayer"></div>
+      <div class="stage-empty" id="stageEmpty">山谷目前沒有妖物在場</div>
+
+      <!-- 舞台底部 HUD：左下戰鬥紀錄＋右下技能格 -->
+      <div class="stage-hud">
+        <div class="hud-log" id="log"></div>
+        <div class="hud-skills">
+          <button type="button" class="skill-slot"><span class="s-ico">🗡️</span><span>普通攻擊</span></button>
+          <button type="button" class="skill-slot"><span class="s-ico">🌊</span><span>劍氣斬</span></button>
+          <button type="button" class="skill-slot" id="healSkill"><span class="s-ico">✚</span><span>回春術</span></button>
+          <button type="button" class="skill-slot locked"><span class="s-ico">🔒</span><span>未開啟</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 工具列（保留開始掛機／存檔／重置） -->
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px">
     <button id="toggleBtn" class="primary">▶ 開始掛機</button>
     <button id="saveBtn" class="subtle">立即存檔</button>
     <button id="resetBtn" class="danger">重置測試存檔</button>
-    <div class="status" id="saveStatus">尚未開始｜資料儲存在本機瀏覽器</div>
-  </div>
-  <div class="layout">
-    <section>
-      <div class="hero">
-        <div class="statbox realm-card"><div class="label">主角｜劍修</div><div class="value" id="realm">練氣 1 層</div><div class="sub" id="realmSub">凡修起始階段（原型測試）</div><div class="bar exp"><i id="expBar"></i></div><div class="sub" id="expText">修為 0 / 120</div><div class="realm-breakrow"><div class="realm-break-info"><div class="label">境界突破</div><div class="breakdesc" id="breakDesc">修為達標後可進行突破</div><div class="sub" id="breakNeed">修為 0／120｜靈石需求 45</div></div><button id="breakBtn" class="primary" disabled>突破</button></div></div>
-        <div class="statbox"><div class="label">生命</div><div class="value" id="hpText">250 / 250</div><div class="bar hp"><i id="hpBar"></i></div><div class="sub" id="hpSub">每秒恢復 2 點｜死亡時戰鬥暫停</div></div>
-      </div>
-      <div class="mapbanner"><div><div class="mapname">青霧山谷 <span class="pill">測試地圖</span></div><div class="mapdesc">靈氣稀薄的山谷，適合測試初期掛機、怪物生成與基礎掉落。</div></div><div class="pills"><span class="pill">最多 5 隻怪物</span><span class="pill">全隊集火規則</span></div></div>
-      <div class="quickaccess panel">
-        <div class="quickaccess-heading"><div><b>角色功能</b><small>點擊開啟詳細面板</small></div></div>
-        <div class="quickaccess-buttons">
-          <button type="button" class="quick-tile" data-open-panel="inventory"><span class="quick-icon">🎒</span><span>背包</span><small>物品・貨幣・材料</small></button>
-          <button type="button" class="quick-tile" data-open-panel="ability"><span class="quick-icon">📊</span><span>能力</span><small>角色屬性</small></button>
-          <button type="button" class="quick-tile" data-open-panel="equipment"><span class="quick-icon">⚔️</span><span>裝備</span><small>裝備與強化</small></button>
-        </div>
-      </div>
-      <div class="panel battle-panel">
-        <h2>遭遇中的妖物 <small>依出現先後集中攻擊｜同時最多 5 隻</small></h2>
-        <div class="stage" id="stage">
-          <div class="stage-bg"></div>
-          <div class="stage-bamboo"><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="stage-ground"></div>
-          <div class="stage-legend"><span>青霧山谷</span><span>水墨戰鬥舞台</span></div>
-          <div class="hero-wrap" id="heroWrap">
-            <div class="hero-aura"></div>
-            <div class="hero-body">
-              <div class="hero-figure">
-                <div class="hero-bun"></div>
-                <div class="hero-head"><div class="hero-hair"></div></div>
-                <div class="hero-robe"></div>
-                <div class="hero-sleeve left"></div>
-                <div class="hero-sleeve right"></div>
-                <div class="hero-sash"></div>
-                <div class="hero-boots"></div>
-              </div>
-            </div>
-            <div class="flying-sword"><div class="hilt"></div><div class="guard"></div><div class="blade"></div></div>
-          </div>
-          <div class="monster-layer" id="monsterLayer"></div>
-          <div class="stage-empty" id="stageEmpty">山谷目前沒有妖物在場</div>
-        </div>
-        <div class="hint" style="margin:0 0 10px">怪物依地圖設定自然出現；生成時間由系統內部計算，不顯示等待倒數。</div>
-        <div class="focus"><div><div class="sub">目前集火目標</div><strong id="focusName">尚無目標</strong><div class="sub" id="focusHint">怪物出現後，主角自動攻擊最早出現者。</div></div><div style="text-align:right"><div class="sub">擊殺數</div><strong id="killCount">0</strong></div></div>
-      </div>
-    </section>
+    <div class="sub" id="saveStatus" style="margin-left:auto">尚未開始｜資料儲存在本機瀏覽器</div>
   </div>
 
-  <div class="ui-modal-back" id="uiModalBack" aria-hidden="true">
-    <section class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="uiModalTitle">
-      <div class="ui-modal-head"><div><div class="ui-modal-kicker">角色資訊</div><h2 id="uiModalTitle">背包</h2></div><button type="button" class="close-modal" id="closeUiModal" aria-label="關閉">✕</button></div>
-      <div class="ui-tabs">
-        <button type="button" class="ui-tab" data-tab="inventory">🎒 背包</button>
-        <button type="button" class="ui-tab" data-tab="ability">📊 能力</button>
-        <button type="button" class="ui-tab" data-tab="equipment">⚔️ 裝備</button>
-      </div>
-      <div class="ui-modal-content">
-        <div class="ui-pane" data-pane="inventory">
-          <div class="panel">
-            <h2>背包資源 <small>擊殺掉落與持有物</small></h2>
-            <div class="items">
-              <div class="item"><span>靈石</span><b id="stones">500</b></div>
-              <div class="item"><span>道錢</span><b id="dao">0</b></div>
-              <div class="item"><span>一般強化卷</span><b id="normalScrolls">20</b></div>
-              <div class="item"><span>祝福／防爆卷</span><b id="safeScrolls">2</b></div>
-              <div class="item"><span>築基靈材</span><b id="foundationMat">0</b></div>
-              <div class="item"><span>青鋒劍</span><b id="weaponOwned">持有</b></div>
-            </div>
-            <div class="setting" style="margin-top:12px"><label><span>道錢基礎掉落率（待測試）</span><b class="tag-warn">擇一測試</b></label><select id="daoRate"><option value="0.0001">0.01%（萬分之一）</option><option value="0.00001">0.001%（十萬分之一）</option></select><div class="hint">每隻怪物獨立判定；掉落成功時數量隨機 1～5。此處為待測試設定，不代表已定案。</div></div>
-          </div>
-        </div>
-        <div class="ui-pane" data-pane="ability">
-          <div class="panel">
-            <h2>戰鬥數值 <small>即時估算</small></h2>
-            <div class="data-grid">
-              <div class="metric"><div class="k">單次基礎攻擊</div><div class="v" id="attackValue">20</div><div class="desc">含武器強化基礎成長</div></div>
-              <div class="metric"><div class="k">理論攻速</div><div class="v" id="nominalSpeed">1.60 次／秒</div><div class="desc">境界 × 法相預留 × 裝備</div></div>
-              <div class="metric"><div class="k">實際攻擊頻率</div><div class="v" id="actualSpeed">1.60 次／秒</div><div class="desc">最小間隔 0.1 秒</div></div>
-              <div class="metric"><div class="k">超額攻速轉傷</div><div class="v" id="overcap">×1.00</div><div class="desc">超過 10 次／秒才啟動</div></div>
-              <div class="metric"><div class="k">暴擊率／暴擊傷害</div><div class="v" id="critValue">8% / 150%</div><div class="desc">一次攻擊只判定一次暴擊</div></div>
-              <div class="metric"><div class="k">物理防禦／減傷</div><div class="v" id="defValue">100 / 1.9%</div><div class="desc">遞減收益，減傷上限 80%</div></div>
-            </div>
-          </div>
-          <div class="two">
-            <div class="setting"><label><span>裝備攻速詞條（測試用）</span><b id="speedValue">+0%</b></label><input id="speedSlider" type="range" min="0" max="1500" step="10" value="0"><div class="hint">僅用來測試攻速超過 10 次／秒後的轉傷邏輯；實際正式詞條範圍尚未定案。</div></div>
-            <div class="setting"><label><span>遭遇速度（測試用）</span><b id="encValue">100%</b></label><input id="encSlider" type="range" min="50" max="400" step="10" value="100"><div class="hint">影響妖物出現頻率，不改變怪物種類機率；實際生成時間由系統計算。</div></div>
-          </div>
-        </div>
-        <div class="ui-pane" data-pane="equipment">
-          <div class="panel">
-            <h2>裝備強化 <small>一般卷與防爆卷</small></h2>
-            <div class="enhancebox">
-              <div class="weaponrow"><div><div class="weaponname" id="weaponName">青鋒劍</div><div class="sub" id="weaponStatus">可強化｜每次消耗強化卷與靈石</div></div><div class="level" id="weaponLevel">+0</div></div>
-              <div class="cost" id="enhanceChance">目前成功率：100%</div>
-              <div class="enhanceactions"><button id="normalEnhance" class="gold">一般強化卷</button><button id="safeEnhance" class="primary">祝福／防爆卷</button></div>
-              <div class="cost">防爆卷失敗規則（原型暫定）：+4～+6 降一級；+7 以上維持原級，不爆裝。</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+  <div class="sub" style="text-align:center;margin-top:14px">
+    V0.1.6 介面採第一張圖配置（左上境界／生命、右上功能列、左下戰鬥紀錄、右下技能區）；畫風走向第二張圖的青藍雲海仙山。可於 JavaScript 最上方 IMAGE_CONFIG 替換去背素材。數值與本機存檔沿用 V0.1.5。
   </div>
-  <div class="panel" style="margin-top:14px"><h2>戰鬥紀錄 <small>最新紀錄顯示於最上方</small></h2><div id="log" class="log"></div></div>
-  <div class="footer-note">V0.1.5 介面調整：中央遭遇區改為 2D 仙俠水墨戰鬥舞台；保留原有數值、境界突破、5 空位隱藏生成、衝裝與本機存檔功能。劍修定點呼吸律動，妖物最多 5 隻（前排 3、後排 2），集火目標顯示金色鎖定光環與「集火」標記；攻擊時劍修突刺揮劍並發射青色劍氣，受擊怪物閃白光震動並飄出傷害數字（暴擊為金紅色大字）。圖片可透過 JavaScript 最上方 IMAGE_CONFIG 替換。測試數值不等於正式平衡數值。法相、技能、夥伴、套裝、完整因果與秘境等，依階段規劃留待後續版本。進度僅儲存在目前瀏覽器與裝置。</div>
-</main>
-<div class="modalback" id="deathModal"><div class="modal"><h3 class="dead">主角倒下了</h3><p>原型測試處理：戰鬥暫停，先扣除當前層級升級需求的 5% 修為。按下測試復起後可繼續。正式版復活資源與優先順序仍依 GDD 待實作。</p><button class="primary" id="reviveBtn">測試復起並繼續</button></div></div>
+</div>
+
+<!-- 功能彈窗 -->
+<div class="ui-modal-back" id="uiModalBack" aria-hidden="true">
+  <section class="ui-modal" role="dialog" aria-modal="true" aria-labelledby="uiModalTitle">
+    <div class="ui-modal-head">
+      <div><div class="ui-modal-kicker">角色資訊</div><h2 id="uiModalTitle">背包</h2></div>
+      <button type="button" class="close-modal" id="closeUiModal" aria-label="關閉">✕</button>
+    </div>
+    <div class="ui-tabs">
+      <button type="button" class="ui-tab" data-tab="inventory">🎒 背包</button>
+      <button type="button" class="ui-tab" data-tab="ability">📊 能力</button>
+      <button type="button" class="ui-tab" data-tab="equipment">⚔️ 裝備</button>
+    </div>
+    <div class="ui-modal-content">
+      <div class="ui-pane" data-pane="inventory">
+        <div class="panel">
+          <h2>背包資源 <small>擊殺掉落與持有物</small></h2>
+          <div class="items">
+            <div class="item"><span>靈石</span><b id="stones">500</b></div>
+            <div class="item"><span>道錢</span><b id="dao">0</b></div>
+            <div class="item"><span>一般強化卷</span><b id="normalScrolls">20</b></div>
+            <div class="item"><span>祝福／防爆卷</span><b id="safeScrolls">2</b></div>
+            <div class="item"><span>築基靈材</span><b id="foundationMat">0</b></div>
+            <div class="item"><span>青鋒劍</span><b id="weaponOwned">持有</b></div>
+          </div>
+          <div class="setting" style="margin-top:12px">
+            <label><span>道錢基礎掉落率（待測試）</span><b class="tag-warn">擇一測試</b></label>
+            <select id="daoRate">
+              <option value="0.0001">0.01%（萬分之一）</option>
+              <option value="0.00001">0.001%（十萬分之一）</option>
+            </select>
+            <div class="hint">每隻怪物獨立判定；掉落成功時數量隨機 1～5。此處為待測試設定，不代表已定案。</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-pane" data-pane="ability">
+        <div class="panel">
+          <h2>戰鬥數值 <small>即時估算</small></h2>
+          <div class="data-grid">
+            <div class="metric"><div class="k">單次基礎攻擊</div><div class="v" id="attackValue">20</div><div class="desc">含武器強化基礎成長</div></div>
+            <div class="metric"><div class="k">理論攻速</div><div class="v" id="nominalSpeed">1.60 次／秒</div><div class="desc">境界 × 法相預留 × 裝備</div></div>
+            <div class="metric"><div class="k">實際攻擊頻率</div><div class="v" id="actualSpeed">1.60 次／秒</div><div class="desc">最小間隔 0.1 秒</div></div>
+            <div class="metric"><div class="k">超額攻速轉傷</div><div class="v" id="overcap">×1.00</div><div class="desc">超過 10 次／秒才啟動</div></div>
+            <div class="metric"><div class="k">暴擊率／暴擊傷害</div><div class="v" id="critValue">8% / 150%</div><div class="desc">一次攻擊只判定一次暴擊</div></div>
+            <div class="metric"><div class="k">物理防禦／減傷</div><div class="v" id="defValue">100 / 1.9%</div><div class="desc">遞減收益，減傷上限 80%</div></div>
+          </div>
+        </div>
+        <div class="two">
+          <div class="setting">
+            <label><span>裝備攻速詞條（測試用）</span><b id="speedValue">+0%</b></label>
+            <input id="speedSlider" type="range" min="0" max="1500" step="10" value="0">
+            <div class="hint">僅用來測試攻速超過 10 次／秒後的轉傷邏輯；實際正式詞條範圍尚未定案。</div>
+          </div>
+          <div class="setting">
+            <label><span>遭遇速度（測試用）</span><b id="encValue">100%</b></label>
+            <input id="encSlider" type="range" min="50" max="400" step="10" value="100">
+            <div class="hint">影響妖物出現頻率，不改變怪物種類機率；實際生成時間由系統計算。</div>
+          </div>
+        </div>
+      </div>
+      <div class="ui-pane" data-pane="equipment">
+        <div class="panel">
+          <h2>裝備強化 <small>一般卷與防爆卷</small></h2>
+          <div class="enhancebox">
+            <div class="weaponrow">
+              <div><div class="weaponname" id="weaponName">青鋒劍</div><div class="sub" id="weaponStatus">可強化｜每次消耗強化卷與靈石</div></div>
+              <div class="level" id="weaponLevel">+0</div>
+            </div>
+            <div class="cost" id="enhanceChance">目前成功率：100%</div>
+            <div class="enhanceactions">
+              <button id="normalEnhance" class="gold">一般強化卷</button>
+              <button id="safeEnhance" class="primary">祝福／防爆卷</button>
+            </div>
+            <div class="cost">防爆卷失敗規則（原型暫定）：+4～+6 降一級；+7 以上維持原級，不爆裝。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modalback" id="deathModal">
+  <div class="modal">
+    <h3 class="dead">主角倒下了</h3>
+    <p>原型測試處理：戰鬥暫停，先扣除當前層級升級需求的 5% 修為。按下測試復起後可繼續。正式版復活資源與優先順序仍依 GDD 待實作。</p>
+    <button class="primary" id="reviveBtn">測試復起並繼續</button>
+  </div>
+</div>
+
 <script>
 (()=>{
 'use strict';
 
 /* ============================================================
    IMAGE_CONFIG：圖片預留接口
-   未來若要替換成自己生成的去背圖片，只需修改此區路徑即可。
+   未來若要替換成第二張圖風格的高清去背圖片，只需修改此區路徑。
    留空字串代表使用目前的 CSS 水墨造型。
    ============================================================ */
 const IMAGE_CONFIG = {
-  heroImg: '',        // 劍修去背圖路徑，例如 'assets/hero.png'
-  backgroundImg: '',  // 背景水墨仙山竹林圖路徑，例如 'assets/bg.png'
-  wolf: '',           // 青木狼圖片路徑，例如 'assets/wolf.png'
-  ape: '',            // 山魈圖片路徑，例如 'assets/ape.png'
-  rock: ''            // 岩甲妖圖片路徑，例如 'assets/rock.png'
+  heroImg: '',        // 劍修去背圖路徑
+  backgroundImg: '',  // 青藍雲海仙山背景路徑
+  wolf: '',           // 青木狼圖片路徑
+  ape: '',            // 山魈圖片路徑
+  rock: ''            // 岩甲妖圖片路徑
 };
 
 const SAVE_KEY='jiuxiao_v01_proto_save';
@@ -258,304 +633,532 @@ const monsterDefs=[
  {id:'rock',name:'岩甲妖',icon:'🪨',hp:215,atk:8,def:300,exp:34,weight:10,stone:[3,6]}
 ];
 const initialState=()=>({balanceVersion:1,running:false,realmStage:0,layer:1,exp:0,hp:250,maxHp:250,stones:500,dao:0,normalScrolls:20,safeScrolls:2,foundationMat:0,weaponOwned:true,weaponLevel:0,kills:0,totalDamage:0,gearSpeedPct:0,encounterPct:100,daoRate:0.0001,slots:Array.from({length:5},()=>({monster:null,countdown:rand(3,4)})),spawnSeq:0,playerAttackTimer:0,regenTimer:0,dead:false,logs:[]});
-let s=loadState()||initialState();let lastTick=performance.now();let lastSave=Date.now();let renderAccum=0;
-function loadState(){try{const raw=localStorage.getItem(SAVE_KEY);if(!raw)return null;const x=JSON.parse(raw);const d=initialState();const migrated={...d,...x,slots:Array.isArray(x.slots)&&x.slots.length===5?x.slots:d.slots,logs:Array.isArray(x.logs)?x.logs.slice(0,45):[]};if(x.balanceVersion!==1){for(const slot of migrated.slots){if(!slot.monster)continue;const def=monsterDefs.find(m=>m.id===slot.monster.id);if(def)slot.monster.atk=def.atk;slot.monster.attackTimer=rand(2.5,4.0);}migrated.balanceVersion=1;}return migrated;}catch(e){return null}}
-function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(s));$('saveStatus').textContent='已儲存於本機｜'+new Date().toLocaleTimeString('zh-TW');return true}catch(e){$('saveStatus').textContent='存檔失敗：瀏覽器可能限制本機儲存';return false}}
-function log(msg,kind=''){const t=new Date().toLocaleTimeString('zh-TW',{hour12:false});s.logs.unshift({t,msg,kind});s.logs=s.logs.slice(0,45)}
+let s=loadState()||initialState();
+let lastTick=performance.now();
+let lastSave=Date.now();
+let renderAccum=0;
+
+function loadState(){
+  try{
+    const raw=localStorage.getItem(SAVE_KEY);
+    if(!raw)return null;
+    const x=JSON.parse(raw);
+    const d=initialState();
+    const migrated={...d,...x,slots:Array.isArray(x.slots)&&x.slots.length===5?x.slots:d.slots,logs:Array.isArray(x.logs)?x.logs.slice(0,45):[]};
+    if(x.balanceVersion!==1){
+      for(const slot of migrated.slots){
+        if(!slot.monster)continue;
+        const def=monsterDefs.find(m=>m.id===slot.monster.id);
+        if(def)slot.monster.atk=def.atk;
+        slot.monster.attackTimer=rand(2.5,4.0);
+      }
+      migrated.balanceVersion=1;
+    }
+    return migrated;
+  }catch(e){return null}
+}
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(s));
+    $('saveStatus').textContent='已儲存於本機｜'+new Date().toLocaleTimeString('zh-TW');
+    return true;
+  }catch(e){
+    $('saveStatus').textContent='存檔失敗：瀏覽器可能限制本機儲存';
+    return false;
+  }
+}
+function log(msg,kind=''){
+  const t=new Date().toLocaleTimeString('zh-TW',{hour12:false});
+  s.logs.unshift({t,msg,kind});
+  s.logs=s.logs.slice(0,45);
+}
 function realmName(){return s.realmStage===0?'練氣':s.realmStage===1?'築基':'金丹'}
 function needExp(){return Math.round(120+(s.layer-1)*32+s.realmStage*220)}
 function smallBreakCost(){return 30+s.layer*15+s.realmStage*80}
 function majorBreakCost(){return 500+s.realmStage*500}
 function playerStats(){
- const stageBase=[1,1.25,1.55][Math.min(2,s.realmStage)];
- const realmSpeed=stageBase+(s.layer-1)*0.012;
- const equipSpeed=1+s.gearSpeedPct/100;
- const nominal=1.6*realmSpeed*equipSpeed; // V0.1 暫不實作法相；其乘區保留於正式架構
- const actual=Math.min(10,nominal);
- const over=Math.max(1,nominal/10);
- const baseAttack=20+(s.layer-1)*1.8+s.realmStage*12+(s.weaponOwned?s.weaponLevel*2.5:0);
- const critChance=clamp(0.08+s.realmStage*0.005,0,0.6);
- const defense=100+(s.layer-1)*14+s.realmStage*55;
- const maxHp=250+(s.layer-1)*18+s.realmStage*150;
- const dr=Math.min(.8,.8*(1-Math.exp(-.07*Math.pow(defense/1000,.6))));
- const weaponFinal=s.weaponOwned&&s.weaponLevel>=10?({10:.03,11:.05,12:.08}[s.weaponLevel]||0):0;
- return {realmSpeed,equipSpeed,nominal,actual,over,baseAttack,critChance,critMult:1.5,defense,dr,maxHp,weaponFinal};
+  const stageBase=[1,1.25,1.55][Math.min(2,s.realmStage)];
+  const realmSpeed=stageBase+(s.layer-1)*0.012;
+  const equipSpeed=1+s.gearSpeedPct/100;
+  const nominal=1.6*realmSpeed*equipSpeed;
+  const actual=Math.min(10,nominal);
+  const over=Math.max(1,nominal/10);
+  const baseAttack=20+(s.layer-1)*1.8+s.realmStage*12+(s.weaponOwned?s.weaponLevel*2.5:0);
+  const critChance=clamp(0.08+s.realmStage*0.005,0,0.6);
+  const defense=100+(s.layer-1)*14+s.realmStage*55;
+  const maxHp=250+(s.layer-1)*18+s.realmStage*150;
+  const dr=Math.min(.8,.8*(1-Math.exp(-.07*Math.pow(defense/1000,.6))));
+  const weaponFinal=s.weaponOwned&&s.weaponLevel>=10?({10:.03,11:.05,12:.08}[s.weaponLevel]||0):0;
+  return {realmSpeed,equipSpeed,nominal,actual,over,baseAttack,critChance,critMult:1.5,defense,dr,maxHp,weaponFinal};
 }
 function damageReduction(def){return Math.min(.8,.8*(1-Math.exp(-.07*Math.pow(Math.max(0,def)/1000,.6))))}
 function chooseMonster(){let r=Math.random()*100;for(const m of monsterDefs){r-=m.weight;if(r<=0)return m}return monsterDefs[0]}
 function liveCount(){return s.slots.filter(x=>x.monster).length}
 function earliest(){return s.slots.filter(x=>x.monster).map(x=>x.monster).sort((a,b)=>a.seq-b.seq)[0]||null}
-function spawnInSlot(slot,index){const d=chooseMonster();const monster={...d,hpNow:d.hp,maxHp:d.hp,seq:++s.spawnSeq,attackTimer:rand(2.5,4.0),slot:index};slot.monster=monster;slot.countdown=0;log(`${d.name} 出現在第 ${index+1} 個空位。`);renderStage(true)}
-function drops(m){
- const [lo,hi]=m.stone;s.stones+=int(lo,hi);
- if(Math.random()<.14){s.normalScrolls++;log('獲得一般強化卷 ×1。','good')}
- if(Math.random()<.0025){s.safeScrolls++;log('稀有掉落：祝福／防爆卷 ×1！','good')}
- if(Math.random()<.0008&&!s.weaponOwned){s.weaponOwned=true;s.weaponLevel=0;log('獲得一把新的青鋒劍。','good')}
- if(m.id==='rock'&&Math.random()<.025){s.foundationMat++;log('獲得築基靈材 ×1。','good')}
- if(Math.random()<Number(s.daoRate)){const n=int(1,5);s.dao+=n;log(`極稀有掉落：道錢 ×${n}！`,'good')}
+function spawnInSlot(slot,index){
+  const d=chooseMonster();
+  const monster={...d,hpNow:d.hp,maxHp:d.hp,seq:++s.spawnSeq,attackTimer:rand(2.5,4.0),slot:index};
+  slot.monster=monster;
+  slot.countdown=0;
+  log(`${d.name} 出現在第 ${index+1} 個空位。`);
+  renderStage(true);
 }
-function killMonster(slot,m){s.kills++;s.exp+=m.exp;drops(m);log(`擊敗 ${m.name}，獲得修為 ${m.exp}。`,'good');playMonsterDeath(m);slot.monster=null;slot.countdown=rand(3,4)/(s.encounterPct/100)}
-
-/* ===== V0.1.5 戰鬥舞台動畫 ===== */
-let stageEls=new Map(); // monster seq -> DOM element
+function drops(m){
+  const [lo,hi]=m.stone;s.stones+=int(lo,hi);
+  if(Math.random()<.14){s.normalScrolls++;log('獲得一般強化卷 ×1。','good')}
+  if(Math.random()<.0025){s.safeScrolls++;log('稀有掉落：祝福／防爆卷 ×1！','good')}
+  if(Math.random()<.0008&&!s.weaponOwned){s.weaponOwned=true;s.weaponLevel=0;log('獲得一把新的青鋒劍。','good')}
+  if(m.id==='rock'&&Math.random()<.025){s.foundationMat++;log('獲得築基靈材 ×1。','good')}
+  if(Math.random()<Number(s.daoRate)){const n=int(1,5);s.dao+=n;log(`極稀有掉落：道錢 ×${n}！`,'good')}
+}
+function killMonster(slot,m){
+  s.kills++;s.exp+=m.exp;drops(m);
+  log(`擊敗 ${m.name}，獲得修為 ${m.exp}。`,'good');
+  playMonsterDeath(m);
+  slot.monster=null;
+  slot.countdown=rand(3,4)/(s.encounterPct/100);
+}
+/* ===== 戰鬥舞台動畫 ===== */
+let stageEls=new Map();
 let stageTargetSeq=null;
+
 function stagePositions(){
- // 前排 3 隻（bottom 較低、較大），後排 2 隻（bottom 較高、較小）
- return [
-  {left:'46%',bottom:'8%',cls:'front'},
-  {left:'62%',bottom:'6%',cls:'front'},
-  {left:'78%',bottom:'9%',cls:'front'},
-  {left:'54%',bottom:'26%',cls:'back'},
-  {left:'70%',bottom:'27%',cls:'back'}
- ];
+  // 前排 3 隻、後排 2 隻，避開左側劍修與右側邊緣
+  return [
+    {left:'44%',bottom:'9%',cls:'front'},
+    {left:'60%',bottom:'7%',cls:'front'},
+    {left:'76%',bottom:'10%',cls:'front'},
+    {left:'52%',bottom:'27%',cls:'back'},
+    {left:'69%',bottom:'28%',cls:'back'}
+  ];
 }
 function buildMonsterEl(m,pos){
- const el=document.createElement('div');
- el.className='monster-unit '+pos.cls;
- el.dataset.seq=String(m.seq);
- el.dataset.mid=m.id;
- el.style.left=pos.left;
- el.style.bottom=pos.bottom;
- const imgPath=IMAGE_CONFIG[m.id]||'';
- const bodyHtml=imgPath?`<img src="${imgPath}" alt="${m.name}" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">`:`${m.icon}`;
- el.innerHTML=`<div class="m-shadow"></div><div class="m-name">${m.name}</div><div class="m-body">${bodyHtml}</div><div class="m-hpbar"><i style="width:${clamp(m.hpNow/m.maxHp*100,0,100)}%"></i></div>`;
- return el;
+  const el=document.createElement('div');
+  el.className='monster-unit '+pos.cls;
+  el.dataset.seq=String(m.seq);
+  el.dataset.mid=m.id;
+  el.style.left=pos.left;
+  el.style.bottom=pos.bottom;
+  const imgPath=IMAGE_CONFIG[m.id]||'';
+  const bodyHtml=imgPath
+    ?`<img src="${imgPath}" alt="${m.name}" style="max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))">`
+    :`${m.icon}`;
+  el.innerHTML=`
+    <div class="m-shadow"></div>
+    <div class="m-name">${m.name}</div>
+    <div class="m-body">${bodyHtml}</div>
+    <div class="m-hpbar"><i style="width:${clamp(m.hpNow/m.maxHp*100,0,100)}%"></i></div>
+  `;
+  return el;
 }
-function renderStage(force){
- const layer=$('monsterLayer');
- const empty=$('stageEmpty');
- const active=s.slots.filter(slot=>slot.monster).map(slot=>slot.monster).sort((a,b)=>a.seq-b.seq);
- const target=earliest();
- stageTargetSeq=target?target.seq:null;
- if(active.length===0){
-   empty.style.display='block';
- }else{
-   empty.style.display='none';
- }
- // 移除已不存在的怪物 DOM
- const activeSeq=new Set(active.map(m=>String(m.seq)));
- for(const [seq,el] of stageEls.entries()){
-   if(!activeSeq.has(seq)){el.remove();stageEls.delete(seq);}
- }
- // 新增或更新
- const positions=stagePositions();
- active.forEach((m,idx)=>{
-   const pos=positions[idx]||positions[positions.length-1];
-   let el=stageEls.get(String(m.seq));
-   if(!el){
-     el=buildMonsterEl(m,pos);
-     layer.appendChild(el);
-     stageEls.set(String(m.seq),el);
-   }else{
-     // 更新位置（依出現順序重排）
-     el.style.left=pos.left;
-     el.style.bottom=pos.bottom;
-     el.classList.toggle('front',pos.cls==='front');
-     el.classList.toggle('back',pos.cls==='back');
-     // 更新血條
-     const bar=el.querySelector('.m-hpbar i');
-     if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;
-   }
-   // 集火標記
-   const isFocus=target&&target.seq===m.seq;
-   let ring=el.querySelector('.m-ring');
-   let flag=el.querySelector('.m-focus');
-   if(isFocus){
-     if(!ring){ring=document.createElement('div');ring.className='m-ring';el.appendChild(ring);}
-     if(!flag){flag=document.createElement('div');flag.className='m-focus';flag.textContent='集火';el.appendChild(flag);}
-   }else{
-     if(ring)ring.remove();
-     if(flag)flag.remove();
-   }
- });
-}
+function renderStage(){
+  const layer=$('monsterLayer');
+  const empty=$('stageEmpty');
+  if(!layer||!empty)return;
+  const active=s.slots.filter(slot=>slot.monster).map(slot=>slot.monster).sort((a,b)=>a.seq-b.seq);
+  const target=earliest();
+  stageTargetSeq=target?target.seq:null;
+  empty.style.display=active.length===0?'block':'none';
 
+  const activeSeq=new Set(active.map(m=>String(m.seq)));
+  for(const [seq,el] of stageEls.entries()){
+    if(!activeSeq.has(seq)){el.remove();stageEls.delete(seq);}
+  }
+  const positions=stagePositions();
+  active.forEach((m,idx)=>{
+    const pos=positions[idx]||positions[positions.length-1];
+    let el=stageEls.get(String(m.seq));
+    if(!el){
+      el=buildMonsterEl(m,pos);
+      layer.appendChild(el);
+      stageEls.set(String(m.seq),el);
+    }else{
+      el.style.left=pos.left;
+      el.style.bottom=pos.bottom;
+      el.classList.toggle('front',pos.cls==='front');
+      el.classList.toggle('back',pos.cls==='back');
+      const bar=el.querySelector('.m-hpbar i');
+      if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;
+    }
+    const isFocus=target&&target.seq===m.seq;
+    let ring=el.querySelector('.m-ring');
+    let flag=el.querySelector('.m-focus');
+    if(isFocus){
+      if(!ring){ring=document.createElement('div');ring.className='m-ring';el.appendChild(ring);}
+      if(!flag){flag=document.createElement('div');flag.className='m-focus';flag.textContent='集火';el.appendChild(flag);}
+    }else{
+      if(ring)ring.remove();
+      if(flag)flag.remove();
+    }
+  });
+}
 function playHeroAttack(){
- const hero=$('heroWrap');
- if(!hero)return;
- hero.classList.remove('attack');
- // 強制重排以重啟動畫
- void hero.offsetWidth;
- hero.classList.add('attack');
- setTimeout(()=>hero.classList.remove('attack'),420);
+  const hero=$('heroWrap');
+  if(!hero)return;
+  hero.classList.remove('attack');
+  void hero.offsetWidth;
+  hero.classList.add('attack');
+  setTimeout(()=>hero.classList.remove('attack'),420);
 }
-
 function getMonsterStageCenter(seq){
- const el=stageEls.get(String(seq));
- const stage=$('stage');
- if(!el||!stage)return null;
- const sr=stage.getBoundingClientRect();
- const er=el.getBoundingClientRect();
- // 目標點：怪物身體中央
- return {
-   x:er.left-sr.left+er.width/2,
-   y:er.top-sr.top+er.height*0.45
- };
+  const el=stageEls.get(String(seq));
+  const stage=$('stage');
+  if(!el||!stage)return null;
+  const sr=stage.getBoundingClientRect();
+  const er=el.getBoundingClientRect();
+  return {
+    x:er.left-sr.left+er.width/2,
+    y:er.top-sr.top+er.height*0.45
+  };
 }
-
-function spawnSwordQi(targetSeq,crit){
- const stage=$('stage');
- const hero=$('heroWrap');
- if(!stage||!hero)return;
- const sr=stage.getBoundingClientRect();
- const hr=hero.getBoundingClientRect();
- const startX=hr.left-sr.left+hr.width*0.62;
- const startY=hr.top-sr.top+hr.height*0.35;
- const targetPos=getMonsterStageCenter(targetSeq);
- if(!targetPos)return;
- const qi=document.createElement('div');
- qi.className='sword-qi';
- qi.style.left=startX+'px';
- qi.style.top=startY+'px';
- stage.appendChild(qi);
- const dx=targetPos.x-startX;
- const dy=targetPos.y-startY;
- const dist=Math.sqrt(dx*dx+dy*dy);
- const angle=Math.atan2(dy,dx)*180/Math.PI;
- const dur=Math.max(180,Math.min(420,dist*1.1));
- qi.animate([
-  {transform:`translate(0,0) rotate(${angle}deg) scale(1)`,opacity:1},
-  {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(1.15)`,opacity:1}
- ],{duration:dur,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>{
-   qi.remove();
-   if(crit){/* 暴擊可再加光暈，目前由傷害字處理 */}
- };
+function spawnSwordQi(targetSeq){
+  const stage=$('stage');
+  const hero=$('heroWrap');
+  if(!stage||!hero)return;
+  const sr=stage.getBoundingClientRect();
+  const hr=hero.getBoundingClientRect();
+  const startX=hr.left-sr.left+hr.width*0.62;
+  const startY=hr.top-sr.top+hr.height*0.42;
+  const targetPos=getMonsterStageCenter(targetSeq);
+  if(!targetPos)return;
+  const qi=document.createElement('div');
+  qi.className='sword-qi';
+  qi.style.left=startX+'px';
+  qi.style.top=startY+'px';
+  stage.appendChild(qi);
+  const dx=targetPos.x-startX;
+  const dy=targetPos.y-startY;
+  const dist=Math.sqrt(dx*dx+dy*dy);
+  const angle=Math.atan2(dy,dx)*180/Math.PI;
+  const dur=Math.max(180,Math.min(420,dist*1.1));
+  qi.animate([
+    {transform:`translate(0,0) rotate(${angle}deg) scale(1)`,opacity:1},
+    {transform:`translate(${dx}px,${dy}px) rotate(${angle}deg) scale(1.15)`,opacity:1}
+  ],{duration:dur,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>qi.remove();
 }
-
 function playMonsterHit(seq,crit,dealt){
- const el=stageEls.get(String(seq));
- if(!el)return;
- el.classList.remove('hit');
- void el.offsetWidth;
- el.classList.add('hit');
- setTimeout(()=>el.classList.remove('hit'),280);
- // 傷害數字
- const stage=$('stage');
- const pos=getMonsterStageCenter(seq);
- if(stage&&pos){
-   const d=document.createElement('div');
-   d.className='dmg-float'+(crit?' crit':'');
-   d.textContent=(crit?'暴擊 ':'')+dealt;
-   d.style.left=pos.x+'px';
-   d.style.top=(pos.y-10)+'px';
-   stage.appendChild(d);
-   setTimeout(()=>d.remove(),900);
- }
+  const el=stageEls.get(String(seq));
+  if(!el)return;
+  el.classList.remove('hit');
+  void el.offsetWidth;
+  el.classList.add('hit');
+  setTimeout(()=>el.classList.remove('hit'),280);
+  const stage=$('stage');
+  const pos=getMonsterStageCenter(seq);
+  if(stage&&pos){
+    const d=document.createElement('div');
+    d.className='dmg-float'+(crit?' crit':'');
+    d.textContent=(crit?'暴擊 ':'')+dealt;
+    d.style.left=pos.x+'px';
+    d.style.top=(pos.y-10)+'px';
+    stage.appendChild(d);
+    setTimeout(()=>d.remove(),900);
+  }
 }
-
 function playMonsterDeath(m){
- const el=stageEls.get(String(m.seq));
- if(!el)return;
- el.classList.add('dying');
- setTimeout(()=>{el.remove();stageEls.delete(String(m.seq));},420);
+  const el=stageEls.get(String(m.seq));
+  if(!el)return;
+  el.classList.add('dying');
+  setTimeout(()=>{el.remove();stageEls.delete(String(m.seq));},420);
 }
 
-/* ===== 原有攻擊流程，加入舞台演出 ===== */
-function attack(){const m=earliest();if(!m)return;const slot=s.slots[m.slot];if(!slot||slot.monster!==m)return;const st=playerStats();let dmg=st.baseAttack*st.over*(1+st.weaponFinal);const crit=Math.random()<st.critChance;if(crit)dmg*=st.critMult;const mitigated=dmg*(1-damageReduction(m.def));const dealt=Math.max(1,Math.floor(mitigated));
- // 舞台演出
- playHeroAttack();
- spawnSwordQi(m.seq,crit);
- playMonsterHit(m.seq,crit,dealt);
- m.hpNow-=dealt;s.totalDamage+=dealt;if(crit&&Math.random()<.35)log(`劍氣暴擊！對 ${m.name} 造成 ${dealt} 點傷害。`,'good');if(m.hpNow<=0)killMonster(slot,m);else{
-   // 立即更新血條
-   const el=stageEls.get(String(m.seq));
-   if(el){const bar=el.querySelector('.m-hpbar i');if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;}
- }
+/* ===== 攻擊與戰鬥流程（保留原數值邏輯） ===== */
+function attack(){
+  const m=earliest();
+  if(!m)return;
+  const slot=s.slots[m.slot];
+  if(!slot||slot.monster!==m)return;
+  const st=playerStats();
+  let dmg=st.baseAttack*st.over*(1+st.weaponFinal);
+  const crit=Math.random()<st.critChance;
+  if(crit)dmg*=st.critMult;
+  const mitigated=dmg*(1-damageReduction(m.def));
+  const dealt=Math.max(1,Math.floor(mitigated));
+  playHeroAttack();
+  spawnSwordQi(m.seq);
+  playMonsterHit(m.seq,crit,dealt);
+  m.hpNow-=dealt;
+  s.totalDamage+=dealt;
+  if(crit&&Math.random()<.35)log(`劍氣暴擊！對 ${m.name} 造成 ${dealt} 點傷害。`,'good');
+  if(m.hpNow<=0){
+    killMonster(slot,m);
+  }else{
+    const el=stageEls.get(String(m.seq));
+    if(el){
+      const bar=el.querySelector('.m-hpbar i');
+      if(bar)bar.style.width=`${clamp(m.hpNow/m.maxHp*100,0,100)}%`;
+    }
+  }
 }
-function monsterAttack(m){const st=playerStats();const raw=m.atk;const dealt=Math.max(1,Math.floor(raw*(1-st.dr)));s.hp=Math.max(0,s.hp-dealt);if(s.hp<=0&&!s.dead){s.dead=true;s.running=false;const loss=Math.floor(needExp()*.05);s.exp=Math.max(0,s.exp-loss);log(`主角倒下，損失修為 ${loss}（本層需求的 5%）。`,'bad');$('deathModal').style.display='flex';$('toggleBtn').textContent='▶ 開始掛機'}}
-function tick(dt){if(!s.running||s.dead)return;
- // Each empty spawn slot counts down independently. At 100% encounter speed: 3–4 sec.
- for(let i=0;i<s.slots.length;i++){const slot=s.slots[i];if(!slot.monster){slot.countdown-=dt;if(slot.countdown<=0)spawnInSlot(slot,i)}}
- // Real attack events are capped at 10 per second (0.1 sec minimum interval).
- const st=playerStats();s.playerAttackTimer+=dt;const attackInterval=1/st.actual;let guard=0;while(s.playerAttackTimer>=attackInterval&&guard<2){s.playerAttackTimer-=attackInterval;attack();guard++}
- // Monsters attack independently. Player defense reduces incoming physical damage.
- for(const slot of s.slots){const m=slot.monster;if(!m)continue;m.attackTimer-=dt;if(m.attackTimer<=0){monsterAttack(m);m.attackTimer=rand(3.0,4.0)}}
- // Simple passive recovery for prototype survivability.
- s.regenTimer+=dt;if(s.regenTimer>=1){const n=Math.floor(s.regenTimer);s.regenTimer-=n;s.hp=Math.min(playerStats().maxHp,s.hp+n*2)}
+function monsterAttack(m){
+  const st=playerStats();
+  const raw=m.atk;
+  const dealt=Math.max(1,Math.floor(raw*(1-st.dr)));
+  s.hp=Math.max(0,s.hp-dealt);
+  if(s.hp<=0&&!s.dead){
+    s.dead=true;
+    s.running=false;
+    const loss=Math.floor(needExp()*.05);
+    s.exp=Math.max(0,s.exp-loss);
+    log(`主角倒下，損失修為 ${loss}（本層需求的 5%）。`,'bad');
+    $('deathModal').style.display='flex';
+    $('toggleBtn').textContent='▶ 開始掛機';
+  }
+}
+function tick(dt){
+  if(!s.running||s.dead)return;
+  for(let i=0;i<s.slots.length;i++){
+    const slot=s.slots[i];
+    if(!slot.monster){
+      slot.countdown-=dt;
+      if(slot.countdown<=0)spawnInSlot(slot,i);
+    }
+  }
+  const st=playerStats();
+  s.playerAttackTimer+=dt;
+  const attackInterval=1/st.actual;
+  let guard=0;
+  while(s.playerAttackTimer>=attackInterval&&guard<2){
+    s.playerAttackTimer-=attackInterval;
+    attack();
+    guard++;
+  }
+  for(const slot of s.slots){
+    const m=slot.monster;
+    if(!m)continue;
+    m.attackTimer-=dt;
+    if(m.attackTimer<=0){
+      monsterAttack(m);
+      m.attackTimer=rand(3.0,4.0);
+    }
+  }
+  s.regenTimer+=dt;
+  if(s.regenTimer>=1){
+    const n=Math.floor(s.regenTimer);
+    s.regenTimer-=n;
+    s.hp=Math.min(playerStats().maxHp,s.hp+n*2);
+  }
 }
 function enhance(protectedMode){
- if(!s.weaponOwned){log('目前沒有青鋒劍，無法強化。','bad');return}
- const lvl=s.weaponLevel;if(lvl>=12){log('武器已達原型強化上限 +12。');return}
- const item=protectedMode?'safeScrolls':'normalScrolls';if(s[item]<=0){log(protectedMode?'沒有祝福／防爆卷。':'沒有一般強化卷。','bad');return}
- const cost=20+lvl*18;if(s.stones<cost){log(`靈石不足，需要 ${cost}。`,'bad');return}
- s[item]--;s.stones-=cost;
- let chance=1;if(lvl>=3&&lvl<=5)chance=.4;else if(lvl>=6&&lvl<=8)chance=.3;else if(lvl===9)chance=.1;else if(lvl===10)chance=.06;else if(lvl===11)chance=.02;
- const success=Math.random()<chance;
- if(success){s.weaponLevel++;log(`強化成功！青鋒劍提升至 +${s.weaponLevel}。`,'good')}
- else if(protectedMode){if(lvl>=3&&lvl<=5){s.weaponLevel=Math.max(0,lvl-1);log(`防爆卷生效，強化失敗但武器降至 +${s.weaponLevel}，未爆裝。`,'bad')}else{log(`防爆卷生效，強化失敗；武器維持 +${lvl}，未爆裝。`,'bad')}}
- else if(lvl>=6){s.weaponOwned=false;s.weaponLevel=0;log('強化失敗，青鋒劍爆裂消失！','bad')}
- else{log(`強化失敗，未能提升；武器維持 +${lvl}（本次嘗試目標為 +${lvl+1}）。`,'bad')}
- save();render();
+  if(!s.weaponOwned){log('目前沒有青鋒劍，無法強化。','bad');return}
+  const lvl=s.weaponLevel;
+  if(lvl>=12){log('武器已達原型強化上限 +12。');return}
+  const item=protectedMode?'safeScrolls':'normalScrolls';
+  if(s[item]<=0){log(protectedMode?'沒有祝福／防爆卷。':'沒有一般強化卷。','bad');return}
+  const cost=20+lvl*18;
+  if(s.stones<cost){log(`靈石不足，需要 ${cost}。`,'bad');return}
+  s[item]--;s.stones-=cost;
+  let chance=1;
+  if(lvl>=3&&lvl<=5)chance=.4;
+  else if(lvl>=6&&lvl<=8)chance=.3;
+  else if(lvl===9)chance=.1;
+  else if(lvl===10)chance=.06;
+  else if(lvl===11)chance=.02;
+  const success=Math.random()<chance;
+  if(success){
+    s.weaponLevel++;
+    log(`強化成功！青鋒劍提升至 +${s.weaponLevel}。`,'good');
+  }else if(protectedMode){
+    if(lvl>=3&&lvl<=5){
+      s.weaponLevel=Math.max(0,lvl-1);
+      log(`防爆卷生效，強化失敗但武器降至 +${s.weaponLevel}，未爆裝。`,'bad');
+    }else{
+      log(`防爆卷生效，強化失敗；武器維持 +${lvl}，未爆裝。`,'bad');
+    }
+  }else if(lvl>=6){
+    s.weaponOwned=false;s.weaponLevel=0;
+    log('強化失敗，青鋒劍爆裂消失！','bad');
+  }else{
+    log(`強化失敗，未能提升；武器維持 +${lvl}（本次嘗試目標為 +${lvl+1}）。`,'bad');
+  }
+  save();render();
 }
-function breakthrough(){const need=needExp();if(s.exp<need)return;
- if(s.layer<10){const cost=smallBreakCost();if(s.stones<cost){log(`靈石不足，小境界突破需要 ${cost}。`,'bad');return}s.stones-=cost;s.exp-=need;s.layer++;log(`小境界突破成功：${realmName()}・第 ${s.layer} 層。`,'good')}
- else{const cost=majorBreakCost();if(s.stones<cost||s.foundationMat<1){log(`大境界突破需要靈石 ${cost} 與築基靈材 ×1。`,'bad');return}s.stones-=cost;s.foundationMat--
-s.foundationMat--;s.exp-=need;s.realmStage=Math.min(2,s.realmStage+1);s.layer=1;log(`大境界突破成功！進入${realmName()}・第 1 層。`,'good')}
- s.maxHp=playerStats().maxHp;s.hp=Math.min(s.maxHp,s.hp+50);save();render();
+function breakthrough(){
+  const need=needExp();
+  if(s.exp<need)return;
+  if(s.layer<10){
+    const cost=smallBreakCost();
+    if(s.stones<cost){log(`靈石不足，小境界突破需要 ${cost}。`,'bad');return}
+    s.stones-=cost;s.exp-=need;s.layer++;
+    log(`小境界突破成功：${realmName()}・第 ${s.layer} 層。`,'good');
+  }else{
+    const cost=majorBreakCost();
+    if(s.stones<cost||s.foundationMat<1){
+      log(`大境界突破需要靈石 ${cost} 與築基靈材 ×1。`,'bad');return;
+    }
+    s.stones-=cost;
+    s.foundationMat--;
+    s.exp-=need;
+    s.realmStage=Math.min(2,s.realmStage+1);
+    s.layer=1;
+    log(`大境界突破成功！進入${realmName()}・第 1 層。`,'good');
+  }
+  s.maxHp=playerStats().maxHp;
+  s.hp=Math.min(s.maxHp,s.hp+50);
+  save();render();
 }
-function renderSlots(){
- const target=earliest();
- const active=s.slots.filter(slot=>slot.monster).map(slot=>slot.monster).sort((a,b)=>a.seq-b.seq);
- if(active.length===0){
-   $('slots').innerHTML='<div class="empty-encounter">山谷目前沒有妖物在場</div>';
- }else{
-   $('slots').innerHTML=active.map(m=>{
-     const pct=clamp(m.hpNow/m.maxHp*100,0,100);
-     return `<div class="slot active">${target===m?'<span class="targetflag">目前集火</span>':''}<div><div class="monstericon">${m.icon}</div><div class="monstername">${m.name}</div></div><div><div class="hptext">生命 ${Math.max(0,Math.ceil(m.hpNow))} / ${m.maxHp}</div><div class="tinybar"><i style="width:${pct}%"></i></div></div></div>`;
-   }).join('');
- }
- $('focusName').textContent=target?target.name:'尚無目標';
- $('focusHint').textContent=target?'全隊依出現先後集中攻擊此目標。':'妖物出現後，主角自動攻擊最早出現者。';
- $('killCount').textContent=s.kills;
+function render(){
+  const st=playerStats(),need=needExp();
+  s.maxHp=st.maxHp;
+  s.hp=clamp(s.hp,0,s.maxHp);
+  $('realm').textContent=`${realmName()} ${s.layer} 層`;
+  $('expText').textContent=`修為 ${Math.round(clamp(s.exp/need*100,0,100))}%`;
+  $('expBar').style.width=`${clamp(s.exp/need*100,0,100)}%`;
+  $('hpText').textContent=`${Math.round(clamp(s.hp/s.maxHp*100,0,100))}%`;
+  $('hpBar').style.width=`${clamp(s.hp/s.maxHp*100,0,100)}%`;
+
+  $('attackValue').textContent=st.baseAttack.toFixed(1);
+  $('nominalSpeed').textContent=`${st.nominal.toFixed(2)} 次／秒`;
+  $('actualSpeed').textContent=`${st.actual.toFixed(2)} 次／秒`;
+  $('overcap').textContent=`×${st.over.toFixed(2)}`;
+  $('critValue').textContent=`${(st.critChance*100).toFixed(1)}% / ${(st.critMult*100).toFixed(0)}%`;
+  $('defValue').textContent=`${st.defense} / ${(st.dr*100).toFixed(1)}%`;
+
+  $('speedValue').textContent=`+${s.gearSpeedPct}%`;
+  $('speedSlider').value=s.gearSpeedPct;
+  $('encValue').textContent=`${s.encounterPct}%`;
+  $('encSlider').value=s.encounterPct;
+
+  $('weaponName').textContent=s.weaponOwned?'青鋒劍':'未持有武器';
+  $('weaponLevel').textContent=s.weaponOwned?`+${s.weaponLevel}`:'—';
+  $('weaponStatus').textContent=s.weaponOwned?'可強化｜每次消耗強化卷與靈石':'武器已爆裂，可等待怪物掉落新武器';
+
+  let chance=100;
+  if(s.weaponLevel>=3&&s.weaponLevel<=5)chance=40;
+  else if(s.weaponLevel>=6&&s.weaponLevel<=8)chance=30;
+  else if(s.weaponLevel===9)chance=10;
+  else if(s.weaponLevel===10)chance=6;
+  else if(s.weaponLevel===11)chance=2;
+  $('enhanceChance').textContent=s.weaponLevel>=12?'已達 +12 原型上限':`下一級成功率：${chance}%｜靈石消耗：${20+s.weaponLevel*18}`;
+
+  const can=s.weaponOwned&&s.weaponLevel<12&&s.stones>=20+s.weaponLevel*18;
+  $('normalEnhance').disabled=!can||s.normalScrolls<=0;
+  $('safeEnhance').disabled=!can||s.safeScrolls<=0;
+
+  const major=s.layer>=10;
+  const cost=major?majorBreakCost():smallBreakCost();
+  $('breakNeed').textContent=major
+    ?`修為 ${Math.floor(s.exp)}／${need}｜靈石 ${cost}｜築基靈材 ${s.foundationMat}/1`
+    :`修為 ${Math.floor(s.exp)}／${need}｜靈石需求 ${cost}`;
+  $('breakBtn').disabled=s.exp<need||s.stones<cost||(major&&s.foundationMat<1);
+
+  $('stones').textContent=s.stones;
+  $('dao').textContent=s.dao;
+  $('normalScrolls').textContent=s.normalScrolls;
+  $('safeScrolls').textContent=s.safeScrolls;
+  $('foundationMat').textContent=s.foundationMat;
+  $('weaponOwned').textContent=s.weaponOwned?'持有':'未持有';
+  $('daoRate').value=String(s.daoRate);
+
+  $('toggleBtn').textContent=s.running?'Ⅱ 暫停掛機':'▶ 開始掛機';
+  $('log').innerHTML=s.logs.map(x=>`<div class="logline ${x.kind}"><span class="time">${x.t}</span>${x.msg}</div>`).join('');
+  renderStage();
 }
-function render(){const st=playerStats(),need=needExp();s.maxHp=st.maxHp;s.hp=clamp(s.hp,0,s.maxHp);
- $('realm').textContent=`${realmName()} ${s.layer} 層`;$('realmSub').textContent=s.realmStage===0?'凡修起始階段（原型測試）':s.realmStage===1?'築基境（原型測試）':'金丹境（原型測試）';$('expText').textContent=`修為 ${Math.floor(s.exp)} / ${need}`;$('expBar').style.width=`${clamp(s.exp/need*100,0,100)}%`;
- $('hpText').textContent=`${Math.ceil(s.hp)} / ${s.maxHp}`;$('hpBar').style.width=`${clamp(s.hp/s.maxHp*100,0,100)}%`;$('hpSub').textContent=s.dead?'死亡｜戰鬥已暫停':'每秒恢復 2 點｜死亡時戰鬥暫停';
- $('attackValue').textContent=st.baseAttack.toFixed(1);$('nominalSpeed').textContent=`${st.nominal.toFixed(2)} 次／秒`;$('actualSpeed').textContent=`${st.actual.toFixed(2)} 次／秒`;$('overcap').textContent=`×${st.over.toFixed(2)}`;$('critValue').textContent=`${(st.critChance*100).toFixed(1)}% / ${(st.critMult*100).toFixed(0)}%`;$('defValue').textContent=`${st.defense} / ${(st.dr*100).toFixed(1)}%`;
- $('speedValue').textContent=`+${s.gearSpeedPct}%`;$('speedSlider').value=s.gearSpeedPct;$('encValue').textContent=`${s.encounterPct}%`;$('encSlider').value=s.encounterPct;
- $('weaponName').textContent=s.weaponOwned?'青鋒劍':'未持有武器';$('weaponLevel').textContent=s.weaponOwned?`+${s.weaponLevel}`:'—';$('weaponStatus').textContent=s.weaponOwned?'可強化｜每次消耗強化卷與靈石':'武器已爆裂，可等待怪物掉落新武器';
- let chance=100;if(s.weaponLevel>=3&&s.weaponLevel<=5)chance=40;else if(s.weaponLevel>=6&&s.weaponLevel<=8)chance=30;else if(s.weaponLevel===9)chance=10;else if(s.weaponLevel===10)chance=6;else if(s.weaponLevel===11)chance=2;
- $('enhanceChance').textContent=s.weaponLevel>=12?'已達 +12 原型上限':`下一級成功率：${chance}%｜靈石消耗：${20+s.weaponLevel*18}`;
- const can=s.weaponOwned&&s.weaponLevel<12&&s.stones>=20+s.weaponLevel*18;$('normalEnhance').disabled=!can||s.normalScrolls<=0;$('safeEnhance').disabled=!can||s.safeScrolls<=0;
- const major=s.layer>=10;const cost=major?majorBreakCost():smallBreakCost();$('breakDesc').textContent=major?'大境界突破：需要築基靈材與靈石。':'小境界突破：消耗修為與靈石。';$('breakNeed').textContent=major?`修為 ${Math.floor(s.exp)}／${need}｜靈石 ${cost}｜築基靈材 ${s.foundationMat}/1`:`修為 ${Math.floor(s.exp)}／${need}｜靈石需求 ${cost}`;$('breakBtn').disabled=s.exp<need||s.stones<cost||(major&&s.foundationMat<1);
- $('stones').textContent=s.stones;$('dao').textContent=s.dao;$('normalScrolls').textContent=s.normalScrolls;$('safeScrolls').textContent=s.safeScrolls;$('foundationMat').textContent=s.foundationMat;$('weaponOwned').textContent=s.weaponOwned?'持有':'未持有';$('daoRate').value=String(s.daoRate);
- $('toggleBtn').textContent=s.running?'Ⅱ 暫停掛機':'▶ 開始掛機';$('log').innerHTML=s.logs.map(x=>`<div class="logline ${x.kind}"><span class="time">${x.t}</span>${x.msg}</div>`).join('');renderSlots();renderStage();
-}
-$('toggleBtn').addEventListener('click',()=>{if(s.dead)return;s.running=!s.running;if(s.running){s.slots.forEach(slot=>{if(!slot.monster&&(!Number.isFinite(slot.countdown)||slot.countdown<=0))slot.countdown=rand(3,4)/(s.encounterPct/100)});log('開始在青霧山谷掛機。','good')}else log('已暫停掛機。');save();render()});
+$('toggleBtn').addEventListener('click',()=>{
+  if(s.dead)return;
+  s.running=!s.running;
+  if(s.running){
+    s.slots.forEach(slot=>{
+      if(!slot.monster&&(!Number.isFinite(slot.countdown)||slot.countdown<=0)){
+        slot.countdown=rand(3,4)/(s.encounterPct/100);
+      }
+    });
+    log('開始在青霧山谷掛機。','good');
+  }else log('已暫停掛機。');
+  save();render();
+});
 $('saveBtn').addEventListener('click',()=>{save();log('已手動存檔。','good');render()});
-$('resetBtn').addEventListener('click',()=>{if(!confirm('確定要刪除目前瀏覽器中的 V0.1.4 測試存檔並重新開始？'))return;s=initialState();save();log('建立全新測試存檔。');render()});
-$('normalEnhance').addEventListener('click',()=>enhance(false));$('safeEnhance').addEventListener('click',()=>enhance(true));$('breakBtn').addEventListener('click',breakthrough);
-$('speedSlider').addEventListener('input',e=>{s.gearSpeedPct=Number(e.target.value);render()});$('encSlider').addEventListener('input',e=>{const old=s.encounterPct;s.encounterPct=Number(e.target.value);const ratio=old/s.encounterPct;s.slots.forEach(x=>{if(!x.monster)x.countdown*=ratio});render()});$('daoRate').addEventListener('change',e=>{s.daoRate=Number(e.target.value);log(`道錢測試掉落率調整為 ${(s.daoRate*100).toFixed(3)}%。`);save();render()});
-$('reviveBtn').addEventListener('click',()=>{s.dead=false;s.hp=playerStats().maxHp;s.running=true;$('deathModal').style.display='none';log('主角以原型測試方式復起，恢復掛機。','good');save();render()});
+$('resetBtn').addEventListener('click',()=>{
+  if(!confirm('確定要刪除目前瀏覽器中的測試存檔並重新開始？'))return;
+  s=initialState();save();log('建立全新測試存檔。');render();
+});
+$('normalEnhance').addEventListener('click',()=>enhance(false));
+$('safeEnhance').addEventListener('click',()=>enhance(true));
+$('breakBtn').addEventListener('click',breakthrough);
+$('speedSlider').addEventListener('input',e=>{s.gearSpeedPct=Number(e.target.value);render()});
+$('encSlider').addEventListener('input',e=>{
+  const old=s.encounterPct;s.encounterPct=Number(e.target.value);
+  const ratio=old/s.encounterPct;
+  s.slots.forEach(x=>{if(!x.monster)x.countdown*=ratio});
+  render();
+});
+$('daoRate').addEventListener('change',e=>{
+  s.daoRate=Number(e.target.value);
+  log(`道錢測試掉落率調整為 ${(s.daoRate*100).toFixed(3)}%。`);
+  save();render();
+});
+$('reviveBtn').addEventListener('click',()=>{
+  s.dead=false;s.hp=playerStats().maxHp;s.running=true;
+  $('deathModal').style.display='none';
+  log('主角以原型測試方式復起，恢復掛機。','good');
+  save();render();
+});
+$('healSkill').addEventListener('click',()=>{
+  const st=playerStats();
+  const heal=Math.max(1,Math.round(st.maxHp*0.25));
+  s.hp=Math.min(st.maxHp,s.hp+heal);
+  log(`使用回春術，恢復 ${heal} 點生命。`,'good');
+  render();
+});
+
+/* ===== 功能面板 ===== */
 function activateUiPanel(name){
- const labels={inventory:'背包',ability:'角色能力',equipment:'裝備',cultivation:'修煉與突破'};
- document.querySelectorAll('.ui-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
- document.querySelectorAll('.ui-pane').forEach(p=>p.classList.toggle('active',p.dataset.pane===name));
- $('uiModalTitle').textContent=labels[name]||'角色功能';
+  const labels={inventory:'背包',ability:'角色能力',equipment:'裝備'};
+  document.querySelectorAll('.ui-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('.ui-pane').forEach(p=>p.classList.toggle('active',p.dataset.pane===name));
+  $('uiModalTitle').textContent=labels[name]||'角色功能';
 }
-function openUiPanel(name){activateUiPanel(name);$('uiModalBack').classList.add('open');$('uiModalBack').setAttribute('aria-hidden','false')}
-function closeUiPanel(){$('uiModalBack').classList.remove('open');$('uiModalBack').setAttribute('aria-hidden','true')}
+function openUiPanel(name){
+  activateUiPanel(name);
+  $('uiModalBack').classList.add('open');
+  $('uiModalBack').setAttribute('aria-hidden','false');
+}
+function closeUiPanel(){
+  $('uiModalBack').classList.remove('open');
+  $('uiModalBack').setAttribute('aria-hidden','true');
+}
 document.querySelectorAll('[data-open-panel]').forEach(b=>b.addEventListener('click',()=>openUiPanel(b.dataset.openPanel)));
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>activateUiPanel(b.dataset.tab)));
 $('closeUiModal').addEventListener('click',closeUiPanel);
 $('uiModalBack').addEventListener('click',e=>{if(e.target===$('uiModalBack'))closeUiPanel()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeUiPanel()});
+$('skillBtn').addEventListener('click',()=>log('技能系統於後續版本開放，目前可使用右下角回春術。'));
+$('shopBtn').addEventListener('click',()=>log('商城系統於後續版本開放。'));
+$('settingBtn').addEventListener('click',()=>openUiPanel('ability'));
+
 /* ===== 圖片預留接口套用 ===== */
 function applyImageConfig(){
- if(IMAGE_CONFIG.backgroundImg){
-   const bg=document.querySelector('.stage-bg');
-   if(bg){bg.style.backgroundImage=`url("${IMAGE_CONFIG.backgroundImg}")`;bg.style.backgroundSize='cover';bg.style.backgroundPosition='center';}
- }
- if(IMAGE_CONFIG.heroImg){
-   const body=document.querySelector('.hero-body');
-   if(body){body.innerHTML=`<img src="${IMAGE_CONFIG.heroImg}" alt="劍修" style="max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))">`;}
- }
+  if(IMAGE_CONFIG.backgroundImg){
+    const bg=document.querySelector('.stage-bg');
+    if(bg){
+      bg.style.backgroundImage=`url("${IMAGE_CONFIG.backgroundImg}")`;
+      bg.style.backgroundSize='cover';
+      bg.style.backgroundPosition='center';
+    }
+  }
+  if(IMAGE_CONFIG.heroImg){
+    const body=document.querySelector('.hero-body');
+    if(body){
+      body.innerHTML=`<img src="${IMAGE_CONFIG.heroImg}" alt="劍修" style="max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35))">`;
+    }
+  }
 }
 applyImageConfig();
+
 /* ===== 主循環 ===== */
-let tickHandle=setInterval(()=>{const now=performance.now();let dt=Math.min(.2,(now-lastTick)/1000);lastTick=now;tick(dt);renderAccum+=dt;if(renderAccum>=.15){renderAccum=0;render()}if(Date.now()-lastSave>3000){save();lastSave=Date.now()}},50);
-window.addEventListener('beforeunload',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
-if(!s.logs.length)log('原型已載入。數值皆為測試值，請先開始掛機。');render();save();
+setInterval(()=>{
+  const now=performance.now();
+  let dt=Math.min(.2,(now-lastTick)/1000);
+  lastTick=now;
+  tick(dt);
+  renderAccum+=dt;
+  if(renderAccum>=.15){renderAccum=0;render()}
+  if(Date.now()-lastSave>3000){save();lastSave=Date.now()}
+},50);
+window.addEventListener('beforeunload',save);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+if(!s.logs.length)log('原型已載入。數值皆為測試值，請先開始掛機。');
+render();save();
 })();
 </script>
 </body>
